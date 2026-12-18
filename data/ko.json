@@ -49,7 +49,8 @@
             "domains": [
               "*.leedohyun.com 전체 + *.posselect.com 전체의 실제 진입점 (단일 게이트웨이 공유)"
             ],
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "브라우저 요청의 4xx/5xx 는 브랜드 HTML 오류 화면, API 요청은 JSON 그대로(2026-12-17). 비공개 호스트(customer·partner·admin·monitoring·keycloak·minio)는 robots Disallow + X-Robots-Tag noindex(2026-12-11). CSP 위반 수집 엔드포인트(/api/csp-report)."
           }
         ],
         "personal_line": [
@@ -59,7 +60,8 @@
               "leedohyun.com",
               "blog.leedohyun.com"
             ],
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "개인 블로그. WordPress 7.2(PHP 8.3)·MySQL 8.4 LTS 로 상향하고, 사용자 열거 경로 차단·로그인(POST /wp-login.php) 레이트리밋 적용(2026-12-10)."
           },
           {
             "name": "MinIO",
@@ -92,9 +94,9 @@
           {
             "name": "store.front",
             "domains": [
-              "home.posselect.com"
+              "www.posselect.com (대표 호스트 — home·posselect.com 은 경로 유지 301)"
             ],
-            "desc": "쇼핑몰 메인 랜딩 페이지 (Next.js). 메인 페이지 영역별 상품 정보 및 배너 API 연동 완료. 카테고리 8x26 / 상품 128 / 배너 8종 데모 카탈로그로 확장 완료(2026-08-21). 대분류 카테고리 타일·퀵메뉴·상품 카드 찜 하트 추가(2026-10-02).",
+            "desc": "쇼핑몰 메인 랜딩 페이지 (Next.js). 메인 페이지 영역별 상품 정보 및 배너 API 연동 완료. 카테고리 8x26 / 상품 128 / 배너 8종 데모 카탈로그로 확장 완료(2026-08-21). 대분류 카테고리 타일·퀵메뉴·상품 카드 찜 하트 추가(2026-10-02). 대표 호스트를 www.posselect.com 으로 통합하고 페이지별 title·canonical, 사이트 구조화 데이터(JSON-LD), FAQ 서버 렌더, sitemap·robots.txt 를 갖췄다(2026-11-07~12-09). 메인에 「최근 본 상품」 영역 추가 — 상품 사이트에서 본 상품을 .posselect.com 쿠키로 넘겨받는다(2026-12-18).",
             "status": "deployed"
           },
           {
@@ -102,7 +104,7 @@
             "domains": [
               "customer.posselect.com"
             ],
-            "desc": "로그인/회원가입/정보수정 기능. 이용약관 및 개인정보방침 백엔드 저장 처리. 마이페이지에 회원 등급·혜택·다음 등급까지 남은 금액 표시, 구글 간편 로그인 회원의 가입 마무리(약관 동의 + 휴대폰 인증) 화면 추가(2026-10-02). 회원 알림함(헤더 알림 버튼용 목록·읽음 처리) 추가(2026-10-04). 주문 상세(배송 상태·운송장 조회)와 상품별 취소·반품·교환 신청 화면 추가(2026-10-14).",
+            "desc": "로그인/회원가입/정보수정 기능. 이용약관 및 개인정보방침 백엔드 저장 처리. 마이페이지에 회원 등급·혜택·다음 등급까지 남은 금액 표시, 구글 간편 로그인 회원의 가입 마무리(약관 동의 + 휴대폰 인증) 화면 추가(2026-10-02). 회원 알림함(헤더 알림 버튼용 목록·읽음 처리) 추가(2026-10-04). 주문 상세(배송 상태·운송장 조회)와 상품별 취소·반품·교환 신청 화면 추가(2026-10-14). 1:1 고객 문의 접수·내 문의/답변 조회, 마이페이지 내 리뷰 목록·삭제, 소셜 로그인 실패 시 사용자용 오류 화면(/auth/error) 추가(2026-12-17). 관리자 회원·등급 행위는 감사 기록으로 남는다(2026-12-11).",
             "status": "deployed"
           },
           {
@@ -110,7 +112,7 @@
             "domains": [
               "product.posselect.com"
             ],
-            "desc": "상품 목록 및 장바구니. 상품 정보 API 캐싱 적용 완료. 상품 목록은 24개씩 받아 「더보기」로 이어 받고, 찜(위시리스트)과 장바구니·결제 완료 화면의 회원 등급 할인 표시를 지원. 장바구니에 판매자별 배송비를 표시하고 같은 금액을 청구한다. 로그인 없이 주문한 고객은 비회원 주문 조회(/guest-order, 주문번호+연락처)에서 주문 확인·취소·반품·교환(2026-10-14).",
+            "desc": "상품 목록 및 장바구니. 상품 정보 API 캐싱 적용 완료. 상품 목록은 24개씩 받아 「더보기」로 이어 받고, 찜(위시리스트)과 장바구니·결제 완료 화면의 회원 등급 할인 표시를 지원. 장바구니에 판매자별 배송비를 표시하고 같은 금액을 청구한다. 로그인 없이 주문한 고객은 비회원 주문 조회(/guest-order, 주문번호+연락처)에서 주문 확인·취소·반품·교환(2026-10-14). 상품 상세·목록을 서버에서 렌더해 검색엔진·공유 미리보기가 상품을 읽고, 상품 구조화 데이터(Product JSON-LD)와 sitemap 을 제공(2026-11-07~12-09). 로그인 계정 장바구니 — 로그인하면 비로그인 때 담은 장바구니를 합친다(2026-11-07). 상품 상세에서 리뷰 목록·작성·신고(배송 완료 구매자만 작성, 평점·리뷰 수 자동 재집계, 2026-12-17). 공개 상품 목록 API 는 page·size 가 없어도 기본 페이징을 강제한다.",
             "status": "deployed"
           },
           {
@@ -126,7 +128,7 @@
             "domains": [
               "/api/orders/** (customer.posselect.com, product.posselect.com)"
             ],
-            "desc": "주문/결제 처리(Mock). 계정 자동 연결. 주문 금액에 회원 등급 할인을 적용하고 주문 시점 등급을 스냅샷으로 남김. 주문 확정은 오퍼(판매자별 판매 조건) 기준. 재고 복원 보상이 실패하면 미결 기록으로 남겨 스케줄러가 재시도. 결제가 끝나면 회원 알림함(auth.api)에 알림을 등록. 주문 생성은 Idempotency-Key 로 멱등(재시도해도 1건). 상품별 취소·반품·교환 클레임과 환불 금액 계산(등급 할인 안분·배송비 재계산·반품 배송비)을 한 곳에서 처리(2026-10-14).",
+            "desc": "주문/결제 처리(Mock). 계정 자동 연결. 주문 금액에 회원 등급 할인을 적용하고 주문 시점 등급을 스냅샷으로 남김. 주문 확정은 오퍼(판매자별 판매 조건) 기준. 재고 복원 보상이 실패하면 미결 기록으로 남겨 스케줄러가 재시도. 결제가 끝나면 회원 알림함(auth.api)에 알림을 등록. 주문 생성은 Idempotency-Key 로 멱등(재시도해도 1건). 상품별 취소·반품·교환 클레임과 환불 금액 계산(등급 할인 안분·배송비 재계산·반품 배송비)을 한 곳에서 처리(2026-10-14). 출고·배송 완료·환불 안내 메일과 발송 실패 기록 추가(2026-10-24~12-17) — 단 외부 수신 서버가 메일을 거부해 실제 도달은 미해결. 리뷰 작성 자격(배송 완료 구매 여부) 확인 내부 API 제공. 관리자 주문·개인정보 조회는 감사 기록으로 남는다.",
             "status": "deployed"
           },
           {
@@ -134,7 +136,7 @@
             "domains": [
               "admin.posselect.com"
             ],
-            "desc": "관리자 백오피스. Keycloak(staff realm) 로그인. 상품 관리(상태·판매자 필터, 판매 정책 편집), 파트너 상품 검수 큐, 판매자 입점 심사·파트너 계정 발급(partner realm 서비스 계정). 회원 등급 정책 관리와 회원 등급 조회·수동 조정 화면 추가(2026-10-02).",
+            "desc": "관리자 백오피스. Keycloak(staff realm) 로그인. 상품 관리(상태·판매자 필터, 판매 정책 편집), 파트너 상품 검수 큐, 판매자 입점 심사·파트너 계정 발급(partner realm 서비스 계정). 회원 등급 정책 관리와 회원 등급 조회·수동 조정 화면 추가(2026-10-02). 주문 상세·검색·페이징·전체 환불(이중 실행 차단) 화면(2026-11-07), 리뷰 신고·숨김 관리와 1:1 문의 답변 화면(2026-12-17, 문의는 MEMBER_MANAGER 역할).",
             "status": "deployed"
           },
           {
@@ -142,7 +144,7 @@
             "domains": [
               "partner.posselect.com"
             ],
-            "desc": "외부 판매자(파트너)가 상품을 직접 등록하는 포털 (Next.js BFF). partner realm 로그인 → 카테고리별 상품정보제공고시, 옵션 조합 자동 생성, 판매 정책(과세·배송/반품·판매기간·구매수량) 입력 → 검수 제출 → 보완 사유를 입력칸 옆에 표시. 셀프 가입 없음 — 직원이 입점 승인 후 계정 발급.",
+            "desc": "외부 판매자(파트너)가 상품을 직접 등록하는 포털 (Next.js BFF). partner realm 로그인 → 카테고리별 상품정보제공고시, 옵션 조합 자동 생성, 판매 정책(과세·배송/반품·판매기간·구매수량) 입력 → 검수 제출 → 보완 사유를 입력칸 옆에 표시. 셀프 가입 없음 — 직원이 입점 승인 후 계정 발급. 파트너의 상품 등록·수정은 감사 기록으로 남는다(2026-12-11).",
             "status": "deployed"
           },
           {
@@ -158,7 +160,7 @@
             "domains": [
               "keycloak.posselect.com"
             ],
-            "desc": "쇼핑몰 전용 SSO/OAuth2·OIDC 인증 서버. realm 3개: customer(고객) / staff(직원, 역할 PRODUCT_MANAGER·ORDER_MANAGER·PARTNER·SYSTEM_ADMIN) / partner(외부 판매자, 토큰에 seller_id 클레임).",
+            "desc": "쇼핑몰 전용 SSO/OAuth2·OIDC 인증 서버. realm 3개: customer(고객) / staff(직원, 역할 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER·PARTNER·SYSTEM_ADMIN) / partner(외부 판매자, 토큰에 seller_id 클레임). 서버는 아직 22.0.5 — 26.x 상향과 비밀번호 정책·직원 2단계 인증은 승인 대기(gateway#327).",
             "status": "deployed"
           },
           {
@@ -217,7 +219,7 @@
         ],
         "databases": [
           {
-            "name": "MySQL",
+            "name": "MySQL 8.4 LTS",
             "services": [
               "WordPress"
             ],
@@ -260,11 +262,13 @@
         "infrastructure": [
           {
             "name": "Traefik Ingress (kube-system)",
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "HTTP 는 전부 HTTPS 로 301(POST 308) 리다이렉트, 보안 헤더 미들웨어(HSTS 1년·nosniff·X-Frame-Options·Referrer-Policy·CSP report-only) 적용(2026-10-21)."
           },
           {
             "name": "cert-manager (와일드카드 *.leedohyun.com + *.posselect.com, 2개 도메인 각각 별도 Certificate)",
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "v1.21.4 로 상향(2026-12-18). 인증서는 전부 Route 53 DNS-01 발급."
           },
           {
             "name": "MetalLB",
@@ -285,17 +289,17 @@
           },
           {
             "name": "Loki / Promtail",
-            "desc": "전 네임스페이스 컨테이너 로그 수집.",
+            "desc": "전 네임스페이스 컨테이너 로그 수집. Loki 3.6(차트 7.7.0)·Promtail 6.17.1 로 상향(2026-12-18).",
             "status": "deployed"
           },
           {
             "name": "Jaeger (분산 트레이싱)",
-            "desc": "Java 백엔드 분산 트레이싱 (OTel).",
+            "desc": "Java 백엔드 분산 트레이싱 (OTel). Jaeger v2(2.23.0, OTel Collector 기반)로 상향(2026-12-18).",
             "status": "deployed"
           },
           {
             "name": "Velero (백업 자동화)",
-            "desc": "MinIO 기반 PVC 데이터 일일 백업 자동화. 이와 별도로 PostgreSQL(쇼핑몰·Keycloak)을 매일 논리 덤프(pg_dump, 14일 보관)하고 빈 DB 복원 리허설을 마쳤다(2026-10-14).",
+            "desc": "MinIO 기반 PVC 데이터 일일 백업 자동화. 이와 별도로 PostgreSQL(쇼핑몰·Keycloak)을 매일 논리 덤프(pg_dump, 14일 보관)하고 빈 DB 복원 리허설을 마쳤다(2026-10-14). 쇼핑몰 PostgreSQL 은 WAL 연속 아카이빙(최대 5분 손실)과 매일 베이스 백업으로 시점 복구(PITR)를 도입하고 복구 리허설을 마쳤다(2026-12-11).",
             "status": "deployed"
           }
         ],
@@ -318,19 +322,22 @@
         ]
       },
       "issues": [
-        "RBAC 세분화는 여전히 미적용. NetworkPolicy는 customer 네임스페이스(쇼핑몰)에만 default-deny-ingress+allow 규칙 적용 중(2026-08-17~), default 네임스페이스(개인 서비스)는 미적용. Istio/서비스 메시는 이 규모에 맞지 않는다고 판단해 의도적으로 도입하지 않음(대안: 게이트웨이 단일 진입점)",
-        "분산 트레이싱은 Java 백엔드 4개만 계측됨(Next.js 프론트는 미계측), Kiali/서비스 메시 관찰성은 여전히 없음",
-        "단일 장애점 (단일 노드 클러스터, 이중화 없음)",
-        "Alertmanager는 Email만 연동됨 — 그런데 Gmail이 서버 IP를 거부해 알림 메일이 전부 반송되고 있어 현재 알림이 도달하지 않음(2026-10-21 확인). 디스코드 웹훅·서버 밖 가동 감시(UptimeRobot) 연결 스크립트는 준비됐고 웹훅·계정 발급을 기다리는 중(gateway#325)",
-        "자체 메일서버가 가정용 유동 IP+PTR 미설정인 데다, 2026-09 오픈 릴레이 악용 사고로 IP가 블랙리스트에 등재됨. 무인증 내부 릴레이는 폐지(전 발신자 587+SASL)했지만 2026-10-21 조회에서도 Spamhaus·Barracuda 등재가 남아 외부 수신 서버가 메일을 거부함(gateway#276)",
+        "직원 역할은 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER 로 화면·API 단위 분리 완료(staff realm 실측 2026-12-18). NetworkPolicy 는 customer·default·keycloak·minio·mail 네임스페이스에 적용(2026-12-10 확대), monitoring·tracing·loki 등 운영 네임스페이스는 미적용. Istio/서비스 메시는 이 규모에 맞지 않는다고 판단해 의도적으로 도입하지 않음(대안: 게이트웨이 단일 진입점)",
+        "분산 트레이싱은 Java 백엔드 4개만 계측됨(Next.js 프론트는 미계측, 2026-12-18 확인), Kiali/서비스 메시 관찰성은 여전히 없음",
+        "단일 장애점 (단일 노드 클러스터, 이중화 없음). 부하 테스트 기준선: 안전 상한은 동시 사용자 20~25명(약 60 RPS, 오류 0%) — 50명(100 RPS)부터 503 23%·429 2% 발생(2026-12-17, gateway#336)",
+        "Alertmanager 수신처는 여전히 Email 하나(2026-12-18 확인) — Gmail 이 서버 IP를 거부해 알림 메일이 반송되므로 현재 알림이 도달하지 않음. 디스코드 웹훅·서버 밖 가동 감시(UptimeRobot) 연결 스크립트는 준비됐고 웹훅·계정 발급을 기다리는 중(gateway#325)",
+        "자체 메일서버가 가정용 유동 IP+PTR 미설정인 데다, 2026-09 오픈 릴레이 악용 사고 여파로 2026-12-18 조회에서도 Spamhaus·Barracuda 등재가 남아 외부 수신 서버가 메일을 거부함(gateway#276). 외부 SMTP 릴레이(SES/Brevo) 전환 스크립트는 준비됐고 자격증명 발급을 기다리는 중(gateway#358) — 그 전까지는 출고·환불 등 주문 메일도 고객에게 도달하지 않음",
         "architecture-web/tool/wordpress는 여전히 수동 배포",
         "간편 로그인은 구글만 동작 — 카카오(Keycloak IdP 등록만 된 상태)·네이버 버튼은 로그인 화면에서 비활성",
-        "Velero 복원 재검증은 주기적으로 필요 — 마지막 리허설 2026-08-13, 다음은 2026-11 예정. DB 논리 덤프는 2026-10-14 빈 DB 복원 리허설 완료(gateway#326)",
-        "백업이 원본과 같은 단일 HDD에만 있음 — 오프사이트 사본 파이프라인(암호화 동기화, 매일 05:00)은 구축됐지만 외부 저장소(R2) 키를 기다리는 중이라 대상이 아직 같은 디스크의 임시 버킷(posselect-shell#18)",
-        "레이트리밋은 posselect.com 쪽에만 있음(Ingress 미들웨어 + 게이트웨이 API 라우트 6개), leedohyun.com 은 미적용. 서킷브레이커는 같은 API 라우트 6개에 적용",
-        "RAG 상품 Q&A는 코드·스키마·UI가 모두 배포됐지만 OPENAI_API_KEY 시크릿이 미등록이라 호출 시 503으로 고정 — 키 등록이 유일한 활성화 조건(product.api#60)",
-        "메인 페이지 「최근 본 상품」 영역 미구현 — 기록이 사이트(origin)별 브라우저 저장소에 있어 product.posselect.com 에서 본 상품을 home 에서 읽을 수 없음. 저장 방식 결정 대기, 타임세일도 미착수(store.front#37)",
-        "자사(1P) 상품 131개 중 130개에 판매 정책(배송·반품 조건)이 아직 입력되지 않아 상품 상세의 배송·교환·반품 안내가 표시되지 않음 — 실제 조건 확정 대기, 판매자 정보 섹션도 사업자 등록 전이라 숨김(product.front#38) 배송비는 판매 정책이 있는 상품에만 청구되므로 지금은 대부분 상품이 배송비 0원으로 주문됨(2026-10-21 확인: 정책 입력 1/131)."
+        "Velero 복원 재검증은 주기적으로 필요 — 마지막 리허설 2026-08-13 이후 2026-11 예정이던 재검증은 기록을 찾지 못함(클러스터 Restore 객체 0건, 2026-12-18). DB 쪽은 논리 덤프 복원(2026-10-14)과 PITR 시점 복구(2026-12-11) 리허설 완료",
+        "백업이 원본과 같은 단일 HDD에만 있음 — 오프사이트 사본 파이프라인(암호화 동기화, 매일 05:00)은 구축됐지만 외부 저장소(R2) 키를 기다리는 중이라 대상이 아직 같은 디스크의 임시 버킷(2026-12-18 확인, posselect-shell#18)",
+        "레이트리밋·서킷브레이커는 posselect.com 쪽 API 라우트와 admin·partner 로그인 경로에 적용, leedohyun.com 쪽은 블로그 로그인(POST /wp-login.php)만 적용. 부하 테스트에서 50 RPS 부근부터 상품 서킷브레이커가 열려 503 이 나는 것이 확인됨 — 실사용 규모에 맞춘 한도 조정은 미정(gateway#336)",
+        "RAG 상품 Q&A는 코드·스키마·UI가 모두 배포됐지만 OPENAI_API_KEY 시크릿이 미등록(2026-12-18 확인)이라 호출 시 503으로 고정 — 키 등록이 유일한 활성화 조건(product.api#60)",
+        "메인 「최근 본 상품」 영역은 배포 완료(2026-12-18). 타임세일은 데이터 모델 결정 대기로 미착수(store.front#37)",
+        "자사(1P) 상품 131개 중 130개에 판매 정책(배송·반품 조건)이 아직 입력되지 않아 상품 상세의 배송·교환·반품 안내가 표시되지 않음 — 실제 조건 확정 대기, 판매자 정보 섹션도 사업자 등록 전이라 숨김(product.front#38) 배송비는 판매 정책이 있는 상품에만 청구되므로 지금은 대부분 상품이 배송비 0원으로 주문됨(2026-12-18 확인: 정책 입력 1/131).",
+        "상품 리뷰 기능은 배포됐지만 실제 리뷰는 0건 — 화면의 평점·리뷰 수(131개 중 129개)는 데모 시드 값이며, 그 상품에 첫 리뷰가 등록·삭제·숨김되는 순간 실제 리뷰 기준으로 다시 계산된다(2026-12-18 확인)",
+        "sitemap·구조화 데이터·서버 렌더는 배포됐지만 방문 분석 도구 선택·태그 삽입과 검색엔진(구글 서치 콘솔·네이버 서치어드바이저) 소유권 등록·sitemap 제출은 사용자 결정 대기(gateway#332)",
+        "보안 잔여: Keycloak 22.0.5(구버전)·비밀번호 정책 미적용·직원 2단계 인증 미결정(gateway#327), CSP 는 아직 report-only(gateway#355), 호스트 OS 의 APT 소스가 jammy 로 남아(OS 는 noble) 보안 업데이트가 멈춰 있음 — root 실행 필요(gateway#383)"
       ]
     },
     "domain_split": {
@@ -364,12 +371,12 @@
       "backward_compat": "기존 leedohyun.com 기반 호스트는 posselect.com으로 302 리다이렉트 처리하여 호환성 유지."
     },
     "resources": {
-      "cpu": "~10% (24시간 평균 · 6코어 Ryzen 5 1600, 2026-10-21 측정)",
-      "memory": "~22% (24시간 평균 · 62Gi DDR4, 2026-10-21 측정)",
+      "cpu": "~10% (24시간 평균 · 6코어 Ryzen 5 1600, 2026-12-18 측정)",
+      "memory": "~21% (24시간 평균 · 62Gi DDR4, 2026-12-18 측정)",
       "nodes": 1,
       "cluster_type": "K3s v1.33 (단일 노드, control-plane 겸 worker)"
     },
-    "updated_at": "2026-10-21",
+    "updated_at": "2026-12-18",
     "improved": [
       {
         "name": "Spring Cloud Gateway 단일 진입점",
@@ -406,7 +413,7 @@
       {
         "name": "Jaeger (분산 트레이싱)",
         "domains": [
-          "Java 백엔드 4개 자동 계측 완료"
+          "Java 백엔드 4개 자동 계측 완료 — Jaeger v2(2.23.0)로 상향(2026-12-18)"
         ],
         "status": "deployed",
         "status_text": "완료됨"
@@ -486,10 +493,10 @@
       {
         "name": "메인 페이지 확장 — 카테고리 타일·퀵메뉴·찜",
         "domains": [
-          "대분류 카테고리 타일, 퀵메뉴(장바구니·고객센터·맨 위로), 상품 카드 찜 하트 배포(2026-10-02). 최근 본 상품·타임세일은 남음"
+          "대분류 카테고리 타일, 퀵메뉴(장바구니·고객센터·맨 위로), 상품 카드 찜 하트 배포(2026-10-02), 최근 본 상품 영역 배포(2026-12-18). 타임세일만 남음"
         ],
         "status": "deployed",
-        "status_text": "부분 완료"
+        "status_text": "거의 완료"
       },
       {
         "name": "보안 점검 후속 조치 (2026-09-28)",
@@ -503,6 +510,62 @@
         "name": "주문 이후 — 취소·반품·교환·배송 조회·비회원 주문",
         "domains": [
           "상품별 취소·반품·교환 신청과 환불 금액 계산, 주문 상세·운송장 조회, 장바구니 배송비 청구, 비회원 주문 조회·메일 링크를 운영 배포(2026-10-14, gateway#320~#323)"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "상품 리뷰 · 1:1 고객 문의",
+        "domains": [
+          "배송 완료 구매자만 쓰는 리뷰(작성·신고·관리자 숨김, 평점 자동 재집계)와 1:1 문의 접수·관리자 답변을 6개 저장소에 걸쳐 배포(2026-12-17, gateway#333·#335)"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "관리자 행위 감사 기록",
+        "domains": [
+          "auth·product·order 3개 백엔드에 관리자·파트너 행위와 개인정보 조회를 admin_audit_logs 로 기록(보존 2년, 2026-12-11, gateway#330)"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "검색엔진 노출 — 서버 렌더·대표 호스트·구조화 데이터",
+        "domains": [
+          "상품 상세·목록 서버 렌더, www.posselect.com 대표 호스트(경로 유지 301), 페이지별 title·canonical, JSON-LD(사이트·FAQ·상품), sitemap·robots, 비공개 호스트 noindex(2026-11-07~12-11). 방문 분석·검색엔진 등록은 남음"
+        ],
+        "status": "deployed",
+        "status_text": "부분 완료"
+      },
+      {
+        "name": "전송 구간 보안 · 사용자용 오류 화면",
+        "domains": [
+          "HTTP→HTTPS 강제와 보안 헤더(2026-10-21), 게이트웨이·전 프론트 4xx/5xx 브랜드 오류 화면(2026-12-17), admin·partner·블로그 로그인 레이트리밋"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "DB 시점 복구(PITR)",
+        "domains": [
+          "쇼핑몰 PostgreSQL WAL 연속 아카이빙(RPO 5분) + 매일 베이스 백업, 시점 복구 리허설 완료(2026-12-11, gateway#361)"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "부하 테스트 · 용량 기준선 · 누락 인덱스",
+        "domains": [
+          "k6 쇼핑 흐름으로 안전 상한(동시 20~25명) 실측, 대량 데이터 EXPLAIN 으로 찾은 누락 인덱스를 주문·상품 DB에 추가(2026-12-17, gateway#336)"
+        ],
+        "status": "deployed",
+        "status_text": "완료됨"
+      },
+      {
+        "name": "인프라 컴포넌트 상향 · 네트워크 격리 확대",
+        "domains": [
+          "Jaeger v2·Loki 3.6·cert-manager 1.21·MySQL 8.4 LTS·WordPress 7.2 상향, Redis 메모리 한도, NetworkPolicy 를 5개 네임스페이스로 확대, 폐기 호스트(alm·redmine) 정리(2026-12-10~18)"
         ],
         "status": "deployed",
         "status_text": "완료됨"
@@ -555,9 +618,9 @@
     }
   },
   "mermaid": {
-    "posselect": "\n            Internet[인터넷] --> DNS2[Route 53<br/>posselect.com]\n            DNS2 --> Router[가정용 라우터<br/>포트포워딩 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP 공유]\n            Traefik --> GW[Spring Cloud Gateway<br/>leedohyun.com과 공용 진입점 — 자세한 건 '공통 인프라' 탭]\n\n            GW --> HF[store.front<br/>home.posselect.com]\n            GW --> CF[customer.front]\n            GW --> PF[product.front]\n            GW --> ADF[admin.front]\n            GW --> AA[auth.api]\n            GW --> PA[product-api]\n            GW --> OA[order-api]\n            GW --> KC[Keycloak<br/>keycloak.posselect.com]\n            GW --> GF[Grafana<br/>monitoring.posselect.com]\n            GW --> IP[imgproxy<br/>image.posselect.com]\n            GW --> PTF[partner.front<br/>partner.posselect.com]\n            GW --> UI[posselect-ui<br/>ui.posselect.com]\n\n            AA --> KC\n            ADF -.-> KC\n            ADF -.->|파트너 계정 발급| KC\n            PTF -.->|partner realm| KC\n            PTF -.->|파트너 API| PA\n            CF -.-> AA\n            HF -.-> AA\n            PA -.-> OA\n            HF -.->|상품·배너·찜| PA\n            OA -.->|회원 등급·할인율·알림 등록| AA\n            AA -.->|구매확정액| OA\n            PF -.->|상품 질의응답| PA\n            PA -.->|임베딩·답변 생성| OAI[OpenAI API<br/>text-embedding-3-small / gpt-4o-mini]\n            IP -.->|design-assets 버킷| MO2[MinIO<br/>leedohyun.com 탭과 동일 인스턴스]\n            UI -.->|서명 URL| IP\n\n            GF -.->|메트릭 스크레이핑| GW\n            GF -.->|메트릭 스크레이핑| AA\n            GF -.->|메트릭 스크레이핑| PA\n            GF -.->|메트릭 스크레이핑| OA\n            GF -.->|익스포터 경유| PG2\n            GF -.->|익스포터 경유| Redis2\n\n            KC --> PG1[PostgreSQL]\n            PA --> PG2[PostgreSQL<br/>catalog + pgvector]\n            OA --> PG3[PostgreSQL<br/>orders]\n            AA --> PG4[PostgreSQL<br/>auth 회원·등급]\n            PA --> Redis2[Redis<br/>장바구니]\n            GW -.->|레이트리밋 카운터| Redis2\n        ",
+    "posselect": "\n            Internet[인터넷] --> DNS2[Route 53<br/>posselect.com]\n            DNS2 --> Router[가정용 라우터<br/>포트포워딩 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP 공유]\n            Traefik --> GW[Spring Cloud Gateway<br/>leedohyun.com과 공용 진입점 — 자세한 건 '공통 인프라' 탭]\n\n            GW --> HF[store.front<br/>www.posselect.com]\n            GW --> CF[customer.front]\n            GW --> PF[product.front]\n            GW --> ADF[admin.front]\n            GW --> AA[auth.api]\n            GW --> PA[product-api]\n            GW --> OA[order-api]\n            GW --> KC[Keycloak<br/>keycloak.posselect.com]\n            GW --> GF[Grafana<br/>monitoring.posselect.com]\n            GW --> IP[imgproxy<br/>image.posselect.com]\n            GW --> PTF[partner.front<br/>partner.posselect.com]\n            GW --> UI[posselect-ui<br/>ui.posselect.com]\n\n            AA --> KC\n            ADF -.-> KC\n            ADF -.->|파트너 계정 발급| KC\n            PTF -.->|partner realm| KC\n            PTF -.->|파트너 API| PA\n            CF -.-> AA\n            HF -.-> AA\n            PA -.-> OA\n            HF -.->|상품·배너·찜| PA\n            OA -.->|회원 등급·할인율·알림 등록| AA\n            AA -.->|구매확정액| OA\n            PF -.->|상품 질의응답| PA\n            PA -.->|임베딩·답변 생성| OAI[OpenAI API<br/>text-embedding-3-small / gpt-4o-mini]\n            IP -.->|design-assets 버킷| MO2[MinIO<br/>leedohyun.com 탭과 동일 인스턴스]\n            UI -.->|서명 URL| IP\n\n            GF -.->|메트릭 스크레이핑| GW\n            GF -.->|메트릭 스크레이핑| AA\n            GF -.->|메트릭 스크레이핑| PA\n            GF -.->|메트릭 스크레이핑| OA\n            GF -.->|익스포터 경유| PG2\n            GF -.->|익스포터 경유| Redis2\n\n            KC --> PG1[PostgreSQL]\n            PA --> PG2[PostgreSQL<br/>catalog + pgvector]\n            OA --> PG3[PostgreSQL<br/>orders]\n            AA --> PG4[PostgreSQL<br/>auth 회원·등급]\n            PA --> Redis2[Redis<br/>장바구니]\n            GW -.->|레이트리밋 카운터| Redis2\n        ",
     "leedohyun": "\n            Internet[인터넷] --> DNS1[Route 53<br/>leedohyun.com]\n            DNS1 --> Router[가정용 라우터<br/>포트포워딩 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP 공유]\n            Traefik --> GW[Spring Cloud Gateway<br/>posselect.com과 공용 진입점 — 자세한 건 '공통 인프라' 탭]\n\n            GW --> WP[WordPress<br/>leedohyun.com / blog]\n            GW --> MO[MinIO<br/>minio / static]\n            GW --> TL[Tool]\n            GW --> AW[Architecture Web<br/>지금 보고 계신 이 페이지]\n\n            WP --> MySQL1[MySQL]\n            WP --> Redis1[Redis]\n        ",
-    "infra": "\n            GW[Spring Cloud Gateway<br/>두 도메인 공용 진입점] -.->|메일 발송| MAIL[자체 메일서버<br/>leedohyun.com + posselect.com]\n\n            PROM[Prometheus] --> GF2[Grafana]\n            GF2 --> AM[Alertmanager<br/>Email 알림]\n            LOKI[Loki / Promtail<br/>로그 수집]\n            JG[Jaeger<br/>분산 트레이싱]\n            VL[Velero<br/>PVC 백업]\n\n            PROM -.->|메트릭 스크레이핑| GW\n            LOKI -.->|전 네임스페이스| GW\n            JG -.->|OTel javaagent| GW\n            VL -.->|node-agent, MinIO에 저장| MO[MinIO]\n        ",
+    "infra": "\n            GW[Spring Cloud Gateway<br/>두 도메인 공용 진입점] -.->|메일 발송| MAIL[자체 메일서버<br/>leedohyun.com + posselect.com]\n\n            PROM[Prometheus] --> GF2[Grafana]\n            GF2 --> AM[Alertmanager<br/>Email 알림]\n            LOKI[Loki / Promtail<br/>로그 수집]\n            JG[Jaeger v2<br/>분산 트레이싱]\n            VL[Velero<br/>PVC 백업]\n            PITR[PostgreSQL PITR<br/>WAL 아카이빙 + 베이스 백업]\n\n            PROM -.->|메트릭 스크레이핑| GW\n            LOKI -.->|전 네임스페이스| GW\n            JG -.->|OTel javaagent| GW\n            VL -.->|node-agent, MinIO에 저장| MO[MinIO]\n            PITR -.->|MinIO에 저장| MO\n        ",
     "domainsplit": "\n            subgraph before[이전: leedohyun.com 단일 도메인]\n                B1[leedohyun.com] --> B2[home / customer / product / admin]\n                B1 --> B3[blog / redmine / minio / tool / ...]\n                B2 --> B4[Keycloak<br/>keycloak.leedohyun.com]\n            end\n\n            subgraph after[현재: 도메인 분리]\n                A1[leedohyun.com<br/>개인 전용] --> A2[blog / minio / tool / architecture / monitoring]\n                A3[posselect.com<br/>쇼핑몰 전용] --> A4[home / customer / product / admin]\n                A3 --> A5[Keycloak<br/>keycloak.posselect.com]\n            end\n\n            before -.전환.-> after\n        ",
     "improved": "\n            Internet[인터넷] --> DNS[Route 53 DNS<br/>leedohyun.com + posselect.com]\n            DNS --> Router[개인 라우터]\n            Router --> Traefik[Traefik Ingress]\n            Traefik --> GW[Spring Cloud Gateway<br/>단일 진입점 - 이미 완료]\n            Traefik --> Istio[Istio 서비스 메시<br/>mTLS]\n\n            GW --> WP[WordPress]\n            GW --> KC[Keycloak]\n            GW --> Shop[쇼핑몰 - posselect.com]\n\n            GW --> Monitor[모니터링/로그 스택<br/>Prometheus/Grafana/Loki - 완료]\n            Monitor --> AlertManager[Alertmanager<br/>Email 완료, Slack 계획]\n\n            GW --> Observability[관찰성 스택]\n            Observability --> Kiali[Kiali]\n            Observability --> Jaeger[Jaeger<br/>Java 백엔드 4개 완료]\n\n            GW --> Storage[스토리지]\n            Storage --> MinIO[MinIO]\n            Storage --> Velero[Velero<br/>PVC 자동 백업 완료]\n        ",
     "roadmap": "\n            subgraph now[\"지금 — 홈서버 (과도기)\"]\n                direction TB\n                MinIO2[MinIO<br/>shop/static, shop/image]\n                ImgProxy[imgproxy<br/>이미지 가공]\n            end\n\n            subgraph later[\"나중 — 클라우드 전환 시점\"]\n                direction TB\n                S3[S3 호환 스토리지<br/>동일한 키 구조 그대로 이전]\n                CDN2[CloudFront / Cloudflare<br/>단일 cdn.posselect.com + 경로 구분]\n            end\n\n            subgraph newcap[\"신규 기능 — 처음부터 클라우드로\"]\n                direction TB\n                Video[VOD<br/>Cloudflare Stream / Mux 등]\n                Live[라이브 스트리밍<br/>AWS IVS / MediaConvert 등]\n            end\n\n            now -.->|\"이름/URL 체계는 유지, 백엔드만 교체\"| later\n        "
