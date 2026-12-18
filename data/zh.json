@@ -48,7 +48,8 @@
             "domains": [
               "所有 *.leedohyun.com + 所有 *.posselect.com 的实际入口点（共享单个网关）"
             ],
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "浏览器请求的 4xx/5xx 返回品牌 HTML 错误页面，API 请求仍返回 JSON(2026-12-17)。非公开主机(customer·partner·admin·monitoring·keycloak·minio)返回 robots Disallow + X-Robots-Tag noindex(2026-12-11)。CSP 违规收集端点(/api/csp-report)。"
           }
         ],
         "personal_line": [
@@ -58,7 +59,8 @@
               "leedohyun.com",
               "blog.leedohyun.com"
             ],
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "个人博客。升级到 WordPress 7.2(PHP 8.3)·MySQL 8.4 LTS，屏蔽用户枚举路径并对登录(POST /wp-login.php)限流(2026-12-10)。"
           },
           {
             "name": "MinIO",
@@ -91,9 +93,9 @@
           {
             "name": "store.front",
             "domains": [
-              "home.posselect.com"
+              "www.posselect.com(主域名 — home、posselect.com 保留路径 301 跳转)"
             ],
-            "desc": "商城主落地页（Next.js）。主页面各区域商品信息及横幅API对接完成。 已扩展为 8x26 分类 / 128 件商品 / 8 个横幅的演示目录（2026-08-21 完成）。新增大类分类磁贴、快捷菜单及商品卡片收藏按钮（2026-10-02）。",
+            "desc": "商城主落地页（Next.js）。主页面各区域商品信息及横幅API对接完成。 已扩展为 8x26 分类 / 128 件商品 / 8 个横幅的演示目录（2026-08-21 完成）。新增大类分类磁贴、快捷菜单及商品卡片收藏按钮（2026-10-02）。将主域名统一为 www.posselect.com，并补齐每页 title·canonical、站点结构化数据(JSON-LD)、FAQ 服务端渲染、sitemap·robots.txt(2026-11-07~12-09)。首页新增「最近浏览」区域 — 通过 .posselect.com Cookie 接收在商品站浏览过的商品(2026-12-18)。",
             "status": "deployed"
           },
           {
@@ -101,7 +103,7 @@
             "domains": [
               "customer.posselect.com"
             ],
-            "desc": "登录/注册/修改信息功能。服务条款和隐私政策后端保存处理完毕。我的页面显示会员等级、权益及距下一等级的差额；Google 社交登录会员通过注册完成页（同意条款 + 手机验证）完成注册（2026-10-02）。 新增会员通知箱（供页眉通知按钮使用的列表与已读处理）（2026-10-04）。 新增订单详情（配送状态·运单查询）及按商品申请取消·退货·换货的页面（2026-10-14）。",
+            "desc": "登录/注册/修改信息功能。服务条款和隐私政策后端保存处理完毕。我的页面显示会员等级、权益及距下一等级的差额；Google 社交登录会员通过注册完成页（同意条款 + 手机验证）完成注册（2026-10-02）。 新增会员通知箱（供页眉通知按钮使用的列表与已读处理）（2026-10-04）。 新增订单详情（配送状态·运单查询）及按商品申请取消·退货·换货的页面（2026-10-14）。新增 1:1 客户咨询(提交、查看我的咨询与回复)、我的页面中的评价列表·删除、社交登录失败时面向用户的错误页面(/auth/error)(2026-12-17)。管理员对会员·等级的操作会记入审计日志(2026-12-11)。",
             "status": "deployed"
           },
           {
@@ -109,7 +111,7 @@
             "domains": [
               "product.posselect.com"
             ],
-            "desc": "商品列表和购物车。商品信息API缓存应用完成。商品列表每次加载 24 件，通过「查看更多」继续加载；支持收藏（心愿单），并在购物车和下单完成页显示会员等级折扣。 购物车按卖家显示运费，并按相同金额收取。未登录下单的顾客可在非会员订单查询（/guest-order，订单号+联系方式）中查看订单并申请取消·退货·换货（2026-10-14）。",
+            "desc": "商品列表和购物车。商品信息API缓存应用完成。商品列表每次加载 24 件，通过「查看更多」继续加载；支持收藏（心愿单），并在购物车和下单完成页显示会员等级折扣。 购物车按卖家显示运费，并按相同金额收取。未登录下单的顾客可在非会员订单查询（/guest-order，订单号+联系方式）中查看订单并申请取消·退货·换货（2026-10-14）。商品详情·列表改为服务端渲染，搜索引擎和分享预览可读取商品，并提供商品结构化数据(Product JSON-LD)与 sitemap(2026-11-07~12-09)。登录账户购物车 — 登录时合并未登录时加入的购物车(2026-11-07)。商品详情页支持评价列表·撰写·举报(仅已送达订单的买家可撰写，评分·评价数自动重新汇总，2026-12-17)。公开商品列表 API 即使没有 page·size 也强制默认分页。",
             "status": "deployed"
           },
           {
@@ -125,7 +127,7 @@
             "domains": [
               "/api/orders/** (customer.posselect.com, product.posselect.com)"
             ],
-            "desc": "订单/支付处理（Mock）。自动关联账户。订单金额应用会员等级折扣，并保存下单时的等级快照。订单确认以报价（各卖家的销售条件）为准。库存恢复补偿失败时记录为待处理，由调度器重试。 支付完成后在会员通知箱（auth.api）中登记通知。 订单创建通过 Idempotency-Key 实现幂等（重试也只生成 1 笔）。按商品的取消·退货·换货申请及退款金额计算（等级折扣分摊·运费重算·退货运费）集中在一处处理（2026-10-14）。",
+            "desc": "订单/支付处理（Mock）。自动关联账户。订单金额应用会员等级折扣，并保存下单时的等级快照。订单确认以报价（各卖家的销售条件）为准。库存恢复补偿失败时记录为待处理，由调度器重试。 支付完成后在会员通知箱（auth.api）中登记通知。 订单创建通过 Idempotency-Key 实现幂等（重试也只生成 1 笔）。按商品的取消·退货·换货申请及退款金额计算（等级折扣分摊·运费重算·退货运费）集中在一处处理（2026-10-14）。新增发货·送达·退款通知邮件及发送失败记录(2026-10-24~12-17)— 但外部收件服务器拒收邮件，实际送达仍未解决。提供用于确认评价资格(是否已送达的购买)的内部 API。管理员查看订单·个人信息会记入审计日志。",
             "status": "deployed"
           },
           {
@@ -133,7 +135,7 @@
             "domains": [
               "admin.posselect.com"
             ],
-            "desc": "管理后台。Keycloak(staff realm)登录。商品管理(状态·卖家筛选、销售政策编辑)、合作商商品审核队列、卖家入驻审核与合作商账号发放(partner realm 服务账号)。新增会员等级策略管理及会员等级查询、手动调整页面（2026-10-02）。",
+            "desc": "管理后台。Keycloak(staff realm)登录。商品管理(状态·卖家筛选、销售政策编辑)、合作商商品审核队列、卖家入驻审核与合作商账号发放(partner realm 服务账号)。新增会员等级策略管理及会员等级查询、手动调整页面（2026-10-02）。订单详情·搜索·分页·全额退款(防止重复执行)页面(2026-11-07)，评价举报·隐藏管理和 1:1 咨询回复页面(2026-12-17，咨询需 MEMBER_MANAGER 角色)。",
             "status": "deployed"
           },
           {
@@ -141,7 +143,7 @@
             "domains": [
               "partner.posselect.com"
             ],
-            "desc": "外部卖家(合作商)自行登记商品的门户(Next.js BFF)。partner realm 登录 → 按类目填写商品信息公示、自动生成选项组合、填写销售政策(税务·配送/退货·销售期间·购买数量)→ 提交审核 → 在对应输入框旁显示修改意见。无自助注册 — 员工在入驻审批后发放账号。",
+            "desc": "外部卖家(合作商)自行登记商品的门户(Next.js BFF)。partner realm 登录 → 按类目填写商品信息公示、自动生成选项组合、填写销售政策(税务·配送/退货·销售期间·购买数量)→ 提交审核 → 在对应输入框旁显示修改意见。无自助注册 — 员工在入驻审批后发放账号。合作伙伴的商品登记·修改会记入审计日志(2026-12-11)。",
             "status": "deployed"
           },
           {
@@ -157,7 +159,7 @@
             "domains": [
               "keycloak.posselect.com"
             ],
-            "desc": "商城专用 SSO/OAuth2·OIDC 认证服务器。3 个 realm:customer(顾客)/ staff(员工,角色 PRODUCT_MANAGER·ORDER_MANAGER·PARTNER·SYSTEM_ADMIN)/ partner(外部卖家,令牌中含 seller_id 声明)。",
+            "desc": "商城专用 SSO/OAuth2·OIDC 认证服务器。3 个 realm:customer(顾客)/ staff(员工,角色 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER·PARTNER·SYSTEM_ADMIN)/ partner(外部卖家,令牌中含 seller_id 声明)。服务器仍为 22.0.5 — 升级到 26.x 以及密码策略·员工两步验证等待批准(gateway#327)。",
             "status": "deployed"
           },
           {
@@ -216,7 +218,7 @@
         ],
         "databases": [
           {
-            "name": "MySQL",
+            "name": "MySQL 8.4 LTS",
             "services": [
               "WordPress"
             ],
@@ -259,11 +261,13 @@
         "infrastructure": [
           {
             "name": "Traefik Ingress (kube-system)",
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "所有 HTTP 以 301(POST 为 308)重定向到 HTTPS，应用安全响应头中间件(HSTS 1 年·nosniff·X-Frame-Options·Referrer-Policy·CSP report-only)(2026-10-21)。"
           },
           {
             "name": "cert-manager (通配符 *.leedohyun.com + *.posselect.com，两个域名分别有独立的证书)",
-            "status": "deployed"
+            "status": "deployed",
+            "desc": "升级到 v1.21.4(2026-12-18)。证书全部通过 Route 53 DNS-01 签发。"
           },
           {
             "name": "MetalLB",
@@ -284,17 +288,17 @@
           },
           {
             "name": "Loki / Promtail",
-            "desc": "所有命名空间的全局容器日志收集。",
+            "desc": "收集所有命名空间的容器日志。升级到 Loki 3.6(chart 7.7.0)·Promtail 6.17.1(2026-12-18)。",
             "status": "deployed"
           },
           {
             "name": "Jaeger (分布式追踪)",
-            "desc": "Java后端分布式追踪（OTel）。",
+            "desc": "Java 后端分布式追踪(OTel)。升级到 Jaeger v2(2.23.0，基于 OTel Collector)(2026-12-18)。",
             "status": "deployed"
           },
           {
             "name": "Velero (备份自动化)",
-            "desc": "基于MinIO的PVC数据每日自动备份。 另外，PostgreSQL（商城·Keycloak）每日进行逻辑转储（pg_dump，保留 14 天），并已完成向空库恢复的演练（2026-10-14）。",
+            "desc": "基于MinIO的PVC数据每日自动备份。 另外，PostgreSQL（商城·Keycloak）每日进行逻辑转储（pg_dump，保留 14 天），并已完成向空库恢复的演练（2026-10-14）。商城 PostgreSQL 通过 WAL 连续归档(最多丢失 5 分钟)和每日基础备份引入时间点恢复(PITR)，并完成恢复演练(2026-12-11)。",
             "status": "deployed"
           }
         ],
@@ -317,19 +321,22 @@
         ]
       },
       "issues": [
-        "RBAC 细分仍未应用。NetworkPolicy（default-deny-ingress + allow 规则）仅在 customer 命名空间（商城，自 2026-08-17 起）应用，default 命名空间（个人服务）未应用。判断 Istio/服务网格在此规模下属于过度设计，故意未引入（替代方案：网关单一入口）",
-        "分布式追踪仅测量了4个Java后端（Next.js前端未测量），Kiali/服务网格可观测性仍然缺失",
-        "单点故障（单节点集群，无冗余）",
-        "Alertmanager 仅对接 Email — 且 Gmail 拒收本服务器 IP，告警邮件全部被退回，目前告警无法送达（2026-10-21 确认）。Discord Webhook 与服务器外部可用性监控（UptimeRobot）的接入脚本已就绪，正在等待 Webhook·账号发放（gateway#325）",
-        "自建邮件服务器使用家用动态 IP 且未设置 PTR，加之 2026-09 开放中继被滥用事件，IP 被列入黑名单。已取消免认证内部中继（所有发信方改用 587+SASL），但 2026-10-21 查询仍显示 Spamhaus、Barracuda 未解除，外部收件服务器会拒收邮件（gateway#276）",
-        "architecture-web/tool/wordpress仍然手动部署",
-        "社交登录仅 Google 可用 — Kakao（仅在 Keycloak 注册了 IdP）和 Naver 按钮在登录页为禁用状态",
-        "Velero 恢复需要定期重新验证 — 上次演练 2026-08-13，下次计划 2026-11。数据库逻辑转储已于 2026-10-14 完成向空库恢复的演练（gateway#326）",
-        "备份仅存放在与原始数据相同的单个硬盘上 — 异地副本流水线（加密同步，每日 05:00）已搭建，但仍在等待外部存储（R2）密钥，目标暂时还是同一磁盘上的临时存储桶（posselect-shell#18）",
-        "限流仅存在于 posselect.com 一侧（Ingress 中间件 + 网关的 6 条 API 路由），leedohyun.com 未启用。熔断器应用于同样的 6 条 API 路由",
-        "RAG 商品问答的代码、schema 与 UI 均已部署，但因未注册 OPENAI_API_KEY 密钥而固定返回 503 — 注册密钥是唯一的启用条件(product.api#60)",
-        "首页「最近浏览」区域尚未实现 — 浏览记录保存在按站点（origin）隔离的浏览器存储中，home 无法读取在 product.posselect.com 浏览的商品。存储方式待定，限时特卖也未开始（store.front#37）",
-        "131 件自营(1P)商品中有 130 件尚未填写销售政策(配送·退货条件),商品详情页不显示配送·换货·退货说明 — 等待实际条件确定;卖家信息区块也因尚未办理营业登记而隐藏(product.front#38) 运费只对已录入销售政策的商品收取，因此目前大多数商品以 0 运费下单（2026-10-21 确认：已录入政策 1/131）。"
+        "员工角色已按页面·API 拆分为 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER(2026-12-18 实测 staff realm)。NetworkPolicy 已应用于 customer·default·keycloak·minio·mail 命名空间(2026-12-10 扩大)，monitoring·tracing·loki 等运维命名空间未应用。Istio/服务网格判断不适合此规模而有意未引入(替代方案：网关单一入口)",
+        "分布式追踪仅覆盖 4 个 Java 后端(Next.js 前端未接入，2026-12-18 确认)，仍然没有 Kiali/服务网格可观测性",
+        "单点故障(单节点集群，无冗余)。压测基线：安全上限为 20~25 个并发用户(约 60 RPS，错误 0%)— 从 50 个用户(100 RPS)开始出现 23% 的 503 和 2% 的 429(2026-12-17，gateway#336)",
+        "Alertmanager 的接收端仍只有 Email 一个(2026-12-18 确认)— Gmail 拒收服务器 IP，告警邮件被退回，因此目前告警无法送达。Discord Webhook·服务器外部可用性监控(UptimeRobot)接入脚本已准备好，等待 Webhook·账号开通(gateway#325)",
+        "自建邮件服务器使用家庭动态 IP 且未设置 PTR，加之 2026-09 开放中继被滥用事件的影响，2026-12-18 查询时仍在 Spamhaus·Barracuda 黑名单上，外部收件服务器拒收邮件(gateway#276)。切换到外部 SMTP 中继(SES/Brevo)的脚本已准备好，等待凭据签发(gateway#358)— 在此之前，发货·退款等订单邮件也无法送达客户",
+        "architecture-web/tool/wordpress 仍为手动部署",
+        "社交登录仅 Google 可用 — Kakao(仅注册为 Keycloak IdP)·Naver 按钮在登录页面处于禁用状态",
+        "Velero 恢复需要定期重新验证 — 自 2026-08-13 最后一次演练后，原定 2026-11 的重新验证未找到记录(集群中 Restore 对象 0 个，2026-12-18)。数据库方面已完成逻辑转储恢复(2026-10-14)和 PITR 时间点恢复(2026-12-11)演练",
+        "备份仅存放在与源数据相同的单块 HDD 上 — 异地副本管道(加密同步，每天 05:00)已搭建，但在等待外部存储(R2)密钥，目标仍是同一磁盘上的临时存储桶(2026-12-18 确认，posselect-shell#18)",
+        "限流·熔断器已应用于 posselect.com 侧的 API 路由和 admin·partner 登录路径，leedohyun.com 侧仅博客登录(POST /wp-login.php)限流。压测确认约 50 RPS 起商品熔断器打开并返回 503 — 按实际规模调整上限尚未确定(gateway#336)",
+        "RAG 商品问答的代码·模式·UI 均已部署，但 OPENAI_API_KEY 密钥未注册(2026-12-18 确认)，调用固定返回 503 — 注册密钥是唯一的启用条件(product.api#60)",
+        "首页「最近浏览」区域已部署(2026-12-18)。限时特卖等待数据模型决策，尚未开始(store.front#37)",
+        "131 个自营(1P)商品中有 130 个尚未录入销售政策(配送·退货条件)，商品详情中的配送·换货·退货说明不显示 — 等待实际条件确定，卖家信息区块在营业登记前也被隐藏(product.front#38)。运费仅对有销售政策的商品收取，因此目前大多数商品以 0 韩元运费下单(2026-12-18 确认：已录入政策 1/131)。",
+        "商品评价功能已部署但真实评价为 0 条 — 页面上的评分·评价数(131 个中的 129 个)是演示种子值，一旦该商品有评价被发布·删除·隐藏，就会按真实评价重新计算(2026-12-18 确认)",
+        "sitemap·结构化数据·服务端渲染已部署，但访问分析工具的选择·标签嵌入，以及搜索引擎(Google Search Console·Naver 搜索顾问)所有权登记·sitemap 提交等待用户决定(gateway#332)",
+        "安全遗留项：Keycloak 22.0.5(旧版本)·未应用密码策略·员工两步验证未决定(gateway#327)，CSP 仍为 report-only(gateway#355)，主机 OS 的 APT 源仍为 jammy(OS 为 noble)导致安全更新停滞 — 需要 root 执行(gateway#383)"
       ]
     },
     "domain_split": {
@@ -363,12 +370,12 @@
       "backward_compat": "传统的基于leedohyun.com的主机已被重定向至posselect.com，以保持兼容性。"
     },
     "resources": {
-      "cpu": "~10% (24 小时平均，6 核 Ryzen 5 1600，2026-10-21 测量)",
-      "memory": "~22% (24 小时平均，62Gi DDR4，2026-10-21 测量)",
+      "cpu": "~10% (24 小时平均，6 核 Ryzen 5 1600，2026-12-18 测量)",
+      "memory": "~21% (24 小时平均，62Gi DDR4，2026-12-18 测量)",
       "nodes": 1,
       "cluster_type": "K3s v1.33 (单节点，control-plane兼worker)"
     },
-    "updated_at": "2026-10-21",
+    "updated_at": "2026-12-18",
     "improved": [
       {
         "name": "Spring Cloud Gateway 单一入口点",
@@ -405,7 +412,7 @@
       {
         "name": "Jaeger (分布式追踪)",
         "domains": [
-          "4个Java后端自动测量已完成"
+          "4个Java后端自动测量已完成 — 升级到 Jaeger v2(2.23.0)(2026-12-18)"
         ],
         "status": "deployed",
         "status_text": "已完成"
@@ -485,10 +492,10 @@
       {
         "name": "首页扩展 — 分类磁贴、快捷菜单、收藏",
         "domains": [
-          "已部署大类分类磁贴、快捷菜单（购物车、客服中心、回到顶部）及商品卡片收藏按钮（2026-10-02）。最近浏览与限时特卖尚未完成"
+          "已部署大类目磁贴、快捷菜单(购物车·客服中心·回到顶部)、商品卡片收藏心形(2026-10-02)，已部署最近浏览区域(2026-12-18)。仅剩限时特卖"
         ],
         "status": "deployed",
-        "status_text": "部分完成"
+        "status_text": "基本完成"
       },
       {
         "name": "安全检查后续措施 (2026-09-28)",
@@ -502,6 +509,62 @@
         "name": "下单之后 — 取消·退货·换货·配送查询·非会员订单",
         "domains": [
           "上线按商品的取消·退货·换货申请与退款计算、订单详情·运单查询、购物车运费收取、非会员订单查询·邮件链接（2026-10-14，gateway#320~#323）"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "商品评价 · 1:1 客户咨询",
+        "domains": [
+          "仅已送达买家可撰写的评价(撰写·举报·管理员隐藏·评分自动重新汇总)和 1:1 咨询提交·管理员回复，横跨 6 个仓库部署(2026-12-17，gateway#333·#335)"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "管理员操作审计日志",
+        "domains": [
+          "在 auth·product·order 3 个后端将管理员·合作伙伴操作和个人信息查看记录到 admin_audit_logs(保留 2 年，2026-12-11，gateway#330)"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "搜索引擎曝光 — 服务端渲染·主域名·结构化数据",
+        "domains": [
+          "商品详情·列表服务端渲染，www.posselect.com 主域名(保留路径 301)，每页 title·canonical，JSON-LD(站点·FAQ·商品)，sitemap·robots，非公开主机 noindex(2026-11-07~12-11)。访问分析·搜索引擎登记仍待完成"
+        ],
+        "status": "deployed",
+        "status_text": "部分完成"
+      },
+      {
+        "name": "传输安全 · 面向用户的错误页面",
+        "domains": [
+          "强制 HTTP→HTTPS 和安全响应头(2026-10-21)，网关·全部前端的 4xx/5xx 品牌错误页面(2026-12-17)，admin·partner·博客登录限流"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "数据库时间点恢复(PITR)",
+        "domains": [
+          "商城 PostgreSQL WAL 连续归档(RPO 5 分钟)+ 每日基础备份，完成时间点恢复演练(2026-12-11，gateway#361)"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "压测 · 容量基线 · 缺失索引",
+        "domains": [
+          "用 k6 购物流程实测安全上限(20~25 个并发用户)，并将在大量数据 EXPLAIN 中发现的缺失索引补加到订单·商品数据库(2026-12-17，gateway#336)"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "基础设施组件升级 · 扩大网络隔离",
+        "domains": [
+          "升级 Jaeger v2·Loki 3.6·cert-manager 1.21·MySQL 8.4 LTS·WordPress 7.2，Redis 内存上限，NetworkPolicy 扩展到 5 个命名空间，清理废弃主机(alm·redmine)(2026-12-10~18)"
         ],
         "status": "deployed",
         "status_text": "已完成"
@@ -554,9 +617,9 @@
     }
   },
   "mermaid": {
-    "posselect": "\n            Internet[互联网] --> DNS2[Route 53<br/>posselect.com]\n            DNS2 --> Router[家用路由器<br/>端口转发 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP共享]\n            Traefik --> GW[Spring Cloud Gateway<br/>leedohyun.com 共享入口 — 详见“通用基础设施”标签页]\n\n            GW --> HF[store.front<br/>home.posselect.com]\n            GW --> CF[customer.front]\n            GW --> PF[product.front]\n            GW --> ADF[admin.front]\n            GW --> AA[auth.api]\n            GW --> PA[product-api]\n            GW --> OA[order-api]\n            GW --> KC[Keycloak<br/>keycloak.posselect.com]\n            GW --> GF[Grafana<br/>monitoring.posselect.com]\n            GW --> IP[imgproxy<br/>image.posselect.com]\n            GW --> PTF[partner.front<br/>partner.posselect.com]\n            GW --> UI[posselect-ui<br/>ui.posselect.com]\n\n            AA --> KC\n            ADF -.-> KC\n            ADF -.->|发放合作商账号| KC\n            PTF -.->|partner realm| KC\n            PTF -.->|合作商 API| PA\n            CF -.-> AA\n            HF -.-> AA\n            PA -.-> OA\n            HF -.->|商品、横幅、收藏| PA\n            OA -.->|会员等级、折扣率、通知登记| AA\n            AA -.->|确认购买金额| OA\n            PF -.->|商品问答| PA\n            PA -.->|嵌入与回答生成| OAI[OpenAI API<br/>text-embedding-3-small / gpt-4o-mini]\n            IP -.->|design-assets 存储桶| MO2[MinIO<br/>leedohyun.com 与标签页相同实例]\n            UI -.->|签名URL| IP\n\n            GF -.->|指标抓取| GW\n            GF -.->|指标抓取| AA\n            GF -.->|指标抓取| PA\n            GF -.->|指标抓取| OA\n            GF -.->|通过Exporter| PG2\n            GF -.->|通过Exporter| Redis2\n\n            KC --> PG1[PostgreSQL]\n            PA --> PG2[PostgreSQL<br/>catalog + pgvector]\n            OA --> PG3[PostgreSQL<br/>orders]\n            AA --> PG4[PostgreSQL<br/>auth 会员、等级]\n            PA --> Redis2[Redis<br/>购物车]\n            GW -.->|限流计数器| Redis2\n        ",
+    "posselect": "\n            Internet[互联网] --> DNS2[Route 53<br/>posselect.com]\n            DNS2 --> Router[家用路由器<br/>端口转发 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP共享]\n            Traefik --> GW[Spring Cloud Gateway<br/>leedohyun.com 共享入口 — 详见“通用基础设施”标签页]\n\n            GW --> HF[store.front<br/>www.posselect.com]\n            GW --> CF[customer.front]\n            GW --> PF[product.front]\n            GW --> ADF[admin.front]\n            GW --> AA[auth.api]\n            GW --> PA[product-api]\n            GW --> OA[order-api]\n            GW --> KC[Keycloak<br/>keycloak.posselect.com]\n            GW --> GF[Grafana<br/>monitoring.posselect.com]\n            GW --> IP[imgproxy<br/>image.posselect.com]\n            GW --> PTF[partner.front<br/>partner.posselect.com]\n            GW --> UI[posselect-ui<br/>ui.posselect.com]\n\n            AA --> KC\n            ADF -.-> KC\n            ADF -.->|发放合作商账号| KC\n            PTF -.->|partner realm| KC\n            PTF -.->|合作商 API| PA\n            CF -.-> AA\n            HF -.-> AA\n            PA -.-> OA\n            HF -.->|商品、横幅、收藏| PA\n            OA -.->|会员等级、折扣率、通知登记| AA\n            AA -.->|确认购买金额| OA\n            PF -.->|商品问答| PA\n            PA -.->|嵌入与回答生成| OAI[OpenAI API<br/>text-embedding-3-small / gpt-4o-mini]\n            IP -.->|design-assets 存储桶| MO2[MinIO<br/>leedohyun.com 与标签页相同实例]\n            UI -.->|签名URL| IP\n\n            GF -.->|指标抓取| GW\n            GF -.->|指标抓取| AA\n            GF -.->|指标抓取| PA\n            GF -.->|指标抓取| OA\n            GF -.->|通过Exporter| PG2\n            GF -.->|通过Exporter| Redis2\n\n            KC --> PG1[PostgreSQL]\n            PA --> PG2[PostgreSQL<br/>catalog + pgvector]\n            OA --> PG3[PostgreSQL<br/>orders]\n            AA --> PG4[PostgreSQL<br/>auth 会员、等级]\n            PA --> Redis2[Redis<br/>购物车]\n            GW -.->|限流计数器| Redis2\n        ",
     "leedohyun": "\n            Internet[互联网] --> DNS1[Route 53<br/>leedohyun.com]\n            DNS1 --> Router[家用路由器<br/>端口转发 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP共享]\n            Traefik --> GW[Spring Cloud Gateway<br/>posselect.com 共享入口 — 详见“通用基础设施”标签页]\n\n            GW --> WP[WordPress<br/>leedohyun.com / blog]\n            GW --> MO[MinIO<br/>minio / static]\n            GW --> TL[Tool]\n            GW --> AW[Architecture Web<br/>您当前正在查看的页面]\n\n            WP --> MySQL1[MySQL]\n            WP --> Redis1[Redis]\n        ",
-    "infra": "\n            GW[Spring Cloud Gateway<br/>两个域名共享入口] -.->|发送邮件| MAIL[自建邮件服务器<br/>leedohyun.com + posselect.com]\n\n            PROM[Prometheus] --> GF2[Grafana]\n            GF2 --> AM[Alertmanager<br/>Email 警报]\n            LOKI[Loki / Promtail<br/>日志收集]\n            JG[Jaeger<br/>分布式追踪]\n            VL[Velero<br/>PVC 备份]\n\n            PROM -.->|指标抓取| GW\n            LOKI -.->|所有命名空间| GW\n            JG -.->|OTel javaagent| GW\n            VL -.->|node-agent, MinIO 保存至| MO[MinIO]\n        ",
+    "infra": "\n            GW[Spring Cloud Gateway<br/>两个域名共享入口] -.->|发送邮件| MAIL[自建邮件服务器<br/>leedohyun.com + posselect.com]\n\n            PROM[Prometheus] --> GF2[Grafana]\n            GF2 --> AM[Alertmanager<br/>Email 警报]\n            LOKI[Loki / Promtail<br/>日志收集]\n            JG[Jaeger v2<br/>分布式追踪]\n            VL[Velero<br/>PVC 备份]\n            PITR[PostgreSQL PITR<br/>WAL 归档 + 基础备份]\n\n            PROM -.->|指标抓取| GW\n            LOKI -.->|所有命名空间| GW\n            JG -.->|OTel javaagent| GW\n            VL -.->|node-agent, MinIO 保存至| MO[MinIO]\n            PITR -.->|存储到 MinIO| MO\n        ",
     "domainsplit": "\n            subgraph before[以前: leedohyun.com 单一域名]\n                B1[leedohyun.com] --> B2[home / customer / product / admin]\n                B1 --> B3[blog / redmine / minio / tool / ...]\n                B2 --> B4[Keycloak<br/>keycloak.leedohyun.com]\n            end\n\n            subgraph after[当前: 域名分离]\n                A1[leedohyun.com<br/>个人专用] --> A2[blog / minio / tool / architecture / monitoring]\n                A3[posselect.com<br/>商城专用] --> A4[home / customer / product / admin]\n                A3 --> A5[Keycloak<br/>keycloak.posselect.com]\n            end\n\n            before -.迁移.-> after\n        ",
     "improved": "\n            Internet[互联网] --> DNS[Route 53 DNS<br/>leedohyun.com + posselect.com]\n            DNS --> Router[个人路由器]\n            Router --> Traefik[Traefik Ingress]\n            Traefik --> GW[Spring Cloud Gateway<br/>单一入口 - 已完成]\n            Traefik --> Istio[Istio 服务网格<br/>mTLS]\n\n            GW --> WP[WordPress]\n            GW --> KC[Keycloak]\n            GW --> Shop[商城 - posselect.com]\n\n            GW --> Monitor[监控/日志栈<br/>Prometheus/Grafana/Loki - 已完成]\n            Monitor --> AlertManager[Alertmanager<br/>Email 已完成，计划支持Slack]\n\n            GW --> Observability[可观测性栈]\n            Observability --> Kiali[Kiali]\n            Observability --> Jaeger[Jaeger<br/>4个Java后端已完成]\n\n            GW --> Storage[存储]\n            Storage --> MinIO[MinIO]\n            Storage --> Velero[Velero<br/>PVC 自动备份完成]\n        ",
     "roadmap": "\n            subgraph now[\"现在 - 家庭服务器（过渡期）\"]\n                direction TB\n                MinIO2[MinIO<br/>shop/static, shop/image]\n                ImgProxy[imgproxy<br/>图像处理]\n            end\n\n            subgraph later[\"未来 - 云端迁移时\"]\n                direction TB\n                S3[S3 兼容存储<br/>使用相同的键结构迁移]\n                CDN2[CloudFront / Cloudflare<br/>单一 cdn.posselect.com + 路径路由]\n            end\n\n            subgraph newcap[\"新功能 - 云原生\"]\n                direction TB\n                Video[VOD<br/>Cloudflare Stream / Mux 等]\n                Live[直播<br/>AWS IVS / MediaConvert 等]\n            end\n\n            now -.->|\"保持名称/URL体系，仅替换后端\"| later\n        "
