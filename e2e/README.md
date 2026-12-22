@@ -26,6 +26,11 @@ npm run report                      # HTML 리포트
 | `flow`  | `*.flow.spec.ts`  | 있음(`E2E_ALLOW_WRITES=1`) | 비로그인 장바구니 담기→표시→삭제, 재고 불변 |
 
 CI(`.github/workflows/e2e.yml`)는 PR(e2e 변경 시)·매일 05:00 KST·수동으로 `smoke` 를 돌리고 리포트를 아티팩트로 남긴다.
+
+예약 실행이 실패하면 `e2e-nightly` 라벨 이슈가 1건 생기고, 이후 실패는 코멘트로 쌓이며, 다시 통과하면 자동으로 닫힌다
+(`scripts/report-issue.sh`, architecture#43). **예약 실행 자체가 안 도는 경우는 잡지 못한다.** 알림 점검은 수동 실행에서
+`report_issue` 를 켜고 `product_url` 을 엉뚱한 주소로 준다.
+
 `flow` 는 수동 실행에서 `allow_writes` 를 켰을 때만 돈다.
 
 ## 규칙
