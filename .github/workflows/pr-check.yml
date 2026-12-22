@@ -23,9 +23,11 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: i18n key consistency
-        run: ./.claude/hooks/check-i18n-keys.sh
-      - name: Mermaid diagram integrity
-        run: ./.claude/hooks/check-mermaid.sh
+      # 로컬 훅(.githooks/pre-push)과 동일한 단일 검증 진입점 실행 (gateway#419)
+      # scripts/verify.d/*.sh (check-canon-block, check-i18n-keys, check-mermaid, check-issue-indices 등)를 함께 돌린다.
+      - name: Run verify.sh
+        env:
+          CANON_CHECK_REMOTE: '1'
+        run: bash scripts/verify.sh
       - name: Static build
         run: python build_static.py
