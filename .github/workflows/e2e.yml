@@ -60,6 +60,9 @@ jobs:
       - name: smoke (read-only)
         env:
           E2E_PRODUCT_URL: ${{ inputs.product_url || 'https://product.posselect.com' }}
+          # 없으면 마이페이지 접근성 검사만 건너뛴다(gateway#421)
+          E2E_CUSTOMER_EMAIL: ${{ secrets.E2E_CUSTOMER_EMAIL }}
+          E2E_CUSTOMER_PASSWORD: ${{ secrets.E2E_CUSTOMER_PASSWORD }}
         run: npx playwright test --project=smoke
 
       - name: flow (writes, manual only)
