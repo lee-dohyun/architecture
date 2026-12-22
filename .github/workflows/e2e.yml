@@ -15,18 +15,29 @@ on:
         description: 'flow(장바구니 등 운영 쓰기) 도 실행'
         type: boolean
         default: false
+      report_issue:
+        description: '결과를 야간 실패 이슈에 반영(예약 실행은 항상 반영)'
+        type: boolean
+        default: false
+      product_url:
+        description: '상품 사이트 주소 바꾸기(실패 알림 점검용, 비우면 운영)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
   group: e2e-${{ github.ref }}
-  cancel-in-progress: true
+  # 수동 실행이 예약 실행을 취소해 결과가 사라지지 않게 PR 에서만 취소한다
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      failed: ${{ steps.failed.outputs.list }}
     defaults:
       run:
         working-directory: e2e
@@ -47,6 +58,8 @@ jobs:
         run: npx tsc -p .
 
       - name: smoke (read-only)
+        env:
+          E2E_PRODUCT_URL: ${{ inputs.product_url || 'https://product.posselect.com' }}
         run: npx playwright test --project=smoke
 
       - name: flow (writes, manual only)
@@ -54,6 +67,16 @@ jobs:
         env:
           E2E_ALLOW_WRITES: '1'
         run: npx playwright test --project=flow
+
+      - name: Collect failed tests
+        id: failed
+        if: failure()
+        run: |
+          {
+            echo 'list<<E2E_FAILED_EOF'
+            node scripts/failed-tests.mjs
+            echo 'E2E_FAILED_EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Upload report
         if: always()
@@ -64,3 +87,22 @@ jobs:
             e2e/playwright-report
             e2e/test-results
           retention-days: 14
+
+  # 이슈 쓰기 권한을 npm 패키지가 실행되는 잡에 주지 않으려고 분리한다
+  report:
+    needs: e2e
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.report_issue) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open, update or close the nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.e2e.result }}
+          FAILED_TESTS: ${{ needs.e2e.outputs.failed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: e2e/scripts/report-issue.sh
