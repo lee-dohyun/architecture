@@ -25,8 +25,8 @@ docker run -p 5000:5000 architecture-web
 
 ## 배포
 
-- CI: `.github/workflows/docker-image.yml` — `main` push 시 Docker Hub(`leedohyun1985/architecture-web`)로 이미지 빌드/푸시
-- CD: 미구축, 수동 배포 (`kubectl set image deployment/architecture-web architecture-web=leedohyun1985/architecture-web:<sha> -n default`)
+- CI: `.github/workflows/docker-image.yml` — `main` push / `pull_request` / `workflow_dispatch` 시 이미지 빌드(push 는 `main`/`workflow_dispatch`) 및 Trivy 스캔(수정본 있는 CRITICAL 배포 게이트)
+- CD: `self-hosted` runner (`k3s-home`) 자동 배포 — 최소권한 deployer kubeconfig(`~/.kube-ci/architecture-deployer.kubeconfig`)로 `default/architecture-web` 이미지 교체 및 rollout 대기 (`~/msa/rbac/architecture-deployer.yaml`)
 - K8s 매니페스트는 이 저장소가 아니라 `~/msa/architecture/`에 있음 (별도 관리)
 
 ## 문서

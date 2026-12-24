@@ -3,6 +3,10 @@ name: Build and Push Docker Image
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  # 수동 재배포용. 직전 push 가 건너뛰어졌거나 수동 롤아웃이 필요할 때 사용한다.
+  workflow_dispatch:
 
 jobs:
   build:
@@ -13,43 +17,46 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to DockerHub
-        uses: docker/login-action@v3
+        # Dependabot 이 만든 pull_request 에는 저장소 시크릿이 전달되지 않는다.
+        # 조건이 없으면 PR 빌드마다 이 스텝이 실패해 CI 가 상시 빨간색이 된다.
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      # Dependabot PR 에는 시크릿이 없어 DOCKERHUB_USERNAME 이 빈 문자열이 된다.
+      # push 하지 않는 PR 빌드에서는 태그 이름 자체가 의미 없으므로 ci-local 폴백을 쓴다.
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
-          push: true
+          push: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/architecture-web:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/architecture-web:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME || 'ci-local' }}/architecture-web:latest
+            ${{ secrets.DOCKERHUB_USERNAME || 'ci-local' }}/architecture-web:${{ github.sha }}
 
       # DevSecOps SCA rollout (architecture#15 / architecture#17): scan the image we just
-      # built/pushed for known OS + Python vulnerabilities. Report-only for now —
-      # TODO: once findings are triaged, set exit-code: '1' with
-      # severity: 'CRITICAL,HIGH' to actually gate the build/deploy. Note: this repo has
-      # no CD job (deploys are manual, see CLAUDE.md), so scanning here only produces a
-      # report — it does not gate any automated rollout.
+      # built/pushed for known OS + Python vulnerabilities. This step only reports —
+      # the gate is the separate step at the end of this job.
       - name: Run Trivy vulnerability scanner
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/architecture-web:${{ github.sha }}
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME || 'ci-local' }}/architecture-web:${{ github.sha }}
           format: "sarif"
           output: "trivy-results.sarif"
           severity: "CRITICAL,HIGH,MEDIUM"
           exit-code: "0"
 
       - name: Upload Trivy scan results as workflow artifact
-        if: always()
+        if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@v7
         with:
           name: trivy-results-${{ github.sha }}
@@ -57,7 +64,31 @@ jobs:
           retention-days: 30
 
       - name: Upload Trivy scan results to GitHub Code Scanning
-        if: always()
-        uses: github/codeql-action/upload-sarif@v4.37.7
+        if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: "trivy-results.sarif"
+
+      # 배포 게이트(architecture#52 / gateway#247): 수정본이 나와 있는 CRITICAL 이 이미지에 있으면
+      # 여기서 실패해 deploy 잡이 돌지 않는다. 위 보고 단계와 나눈 이유는 SARIF 에서 HIGH/MEDIUM 을
+      # 유지하기 위함이다. ignore-unfixed 는 끄지 않는다 — 수정본 없는 CVE 가 배포를 무기한 막는다.
+      - name: Gate on fixable CRITICAL vulnerabilities
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ secrets.DOCKERHUB_USERNAME || 'ci-local' }}/architecture-web:${{ github.sha }}
+          format: "table"
+          severity: "CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, k3s-home]
+
+    steps:
+      - name: Deploy new image to K3s
+        run: |
+          /usr/local/bin/kubectl --kubeconfig=/home/leedohyun/.kube-ci/architecture-deployer.kubeconfig -n default set image deployment/architecture-web architecture-web=${{ secrets.DOCKERHUB_USERNAME }}/architecture-web:${{ github.sha }}
+          /usr/local/bin/kubectl --kubeconfig=/home/leedohyun/.kube-ci/architecture-deployer.kubeconfig -n default rollout status deployment/architecture-web --timeout=180s

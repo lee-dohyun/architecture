@@ -57,7 +57,8 @@
             "name": "WordPress",
             "domains": [
               "leedohyun.com",
-              "blog.leedohyun.com"
+              "blog.leedohyun.com",
+              "wordpress.leedohyun.com"
             ],
             "status": "deployed",
             "desc": "Personal blog. Upgraded to WordPress 7.2 (PHP 8.3) and MySQL 8.4 LTS, blocked user-enumeration paths and rate-limited login (POST /wp-login.php) (2026-12-10)."
@@ -87,6 +88,14 @@
             ],
             "status": "deployed",
             "desc": "K3s cluster architecture visualization. Supports ko/en/ja/zh."
+          },
+          {
+            "name": "bulk-review (Warehouse Discount Compare)",
+            "domains": [
+              "bulk-review.posselect.com"
+            ],
+            "status": "deployed",
+            "desc": "Personal site separate from the shopping mall (lee-dohyun/bulk-review, bulk-review namespace). Configured in optional-auth-hosts for anonymous reads; the gateway splits the public app (:8000) and operator app (/admin/**, :8001). Rate-limits photo uploads (POST /share) and blocks other write methods with 403."
           }
         ],
         "shop_line": [
@@ -310,12 +319,12 @@
           },
           {
             "name": "self-hosted runner CD (Auto deployment)",
-            "scope": "gateway / auth.api / product.api / order.api / store.front / customer.front / product.front / admin.front / partner.front / posselect-ui / posselect-shell / tool.front",
+            "scope": "gateway / auth.api / product.api / order.api / store.front / customer.front / product.front / admin.front / partner.front / posselect-ui / posselect-shell / tool.front / architecture-web",
             "status": "deployed"
           },
           {
             "name": "Manual deployment",
-            "scope": "architecture-web, wordpress, tool, etc.",
+            "scope": "wordpress, tool, etc.",
             "status": "manual"
           }
         ]
@@ -326,7 +335,7 @@
         "Single point of failure (single-node cluster, no redundancy). Load-test baseline: safe ceiling is 20-25 concurrent users (~60 RPS, 0% errors) — from 50 users (100 RPS) 23% 503s and 2% 429s appear (2026-12-17, gateway#336)",
         "Alertmanager still has only one receiver, Email (checked 2026-12-18) — Gmail rejects the server IP and alert mails bounce, so alerts currently do not arrive. Scripts for a Discord webhook and off-server uptime monitoring (UptimeRobot) are ready and waiting for the webhook/account (gateway#325)",
         "The self-hosted mail server sits on a residential dynamic IP without PTR, and after the 2026-09 open-relay abuse incident the IP was still listed on Spamhaus and Barracuda in the 2026-12-18 lookup, so external mail servers reject our mail (gateway#276). A script to switch to an external SMTP relay (SES/Brevo) is ready and waiting for credentials (gateway#358) — until then order mails such as shipping and refund notices do not reach customers either",
-        "architecture-web/tool/wordpress are still deployed manually",
+        "tool/wordpress are still deployed manually (architecture-web moved to self-hosted runner CD with a Trivy deploy gate on 2026-12-24)",
         "Social login works only with Google — the Kakao (only registered as a Keycloak IdP) and Naver buttons are disabled on the login screen",
         "Velero restores need periodic re-verification — no record was found of the re-check planned for 2026-11 after the last rehearsal on 2026-08-13 (0 Restore objects in the cluster, 2026-12-18). On the DB side, logical dump restore (2026-10-14) and PITR point-in-time recovery (2026-12-11) rehearsals are done",
         "Backups live only on the same single HDD as the source data — the off-site copy pipeline (encrypted sync, daily at 05:00) is built, but it is waiting for the external storage (R2) key, so the target is still a staging bucket on the same disk (checked 2026-12-18, posselect-shell#18)",
@@ -375,7 +384,7 @@
       "nodes": 1,
       "cluster_type": "K3s v1.33 (Single node, control-plane + worker)"
     },
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-24",
     "improved": [
       {
         "name": "Spring Cloud Gateway Single Entry Point",
@@ -618,7 +627,7 @@
   },
   "mermaid": {
     "posselect": "\n            Internet[Internet] --> DNS2[Route 53<br/>posselect.com]\n            DNS2 --> Router[Home Router<br/>Port Forwarding 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP Sharing]\n            Traefik --> GW[Spring Cloud Gateway<br/>leedohyun.com Shared Entrypoint — See 'Common Infra' tab]\n\n            GW --> HF[store.front<br/>www.posselect.com]\n            GW --> CF[customer.front]\n            GW --> PF[product.front]\n            GW --> ADF[admin.front]\n            GW --> AA[auth.api]\n            GW --> PA[product-api]\n            GW --> OA[order-api]\n            GW --> KC[Keycloak<br/>keycloak.posselect.com]\n            GW --> GF[Grafana<br/>monitoring.posselect.com]\n            GW --> IP[imgproxy<br/>image.posselect.com]\n            GW --> PTF[partner.front<br/>partner.posselect.com]\n            GW --> UI[posselect-ui<br/>ui.posselect.com]\n\n            AA --> KC\n            ADF -.-> KC\n            ADF -.->|partner account issuance| KC\n            PTF -.->|partner realm| KC\n            PTF -.->|Partner API| PA\n            CF -.-> AA\n            HF -.-> AA\n            PA -.-> OA\n            HF -.->|Products / Banners / Wishlist| PA\n            OA -.->|Member grade / discount rate / notifications| AA\n            AA -.->|Confirmed purchase amount| OA\n            PF -.->|Product QA| PA\n            PA -.->|Embedding & Answer Gen| OAI[OpenAI API<br/>text-embedding-3-small / gpt-4o-mini]\n            IP -.->|design-assets Bucket| MO2[MinIO<br/>leedohyun.com Same instance as tab]\n            UI -.->|Signed URL| IP\n\n            GF -.->|Metric Scraping| GW\n            GF -.->|Metric Scraping| AA\n            GF -.->|Metric Scraping| PA\n            GF -.->|Metric Scraping| OA\n            GF -.->|Via Exporter| PG2\n            GF -.->|Via Exporter| Redis2\n\n            KC --> PG1[PostgreSQL]\n            PA --> PG2[PostgreSQL<br/>catalog + pgvector]\n            OA --> PG3[PostgreSQL<br/>orders]\n            AA --> PG4[PostgreSQL<br/>auth members / grades]\n            PA --> Redis2[Redis<br/>Cart]\n            GW -.->|Rate-limit counters| Redis2\n        ",
-    "leedohyun": "\n            Internet[Internet] --> DNS1[Route 53<br/>leedohyun.com]\n            DNS1 --> Router[Home Router<br/>Port Forwarding 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP Sharing]\n            Traefik --> GW[Spring Cloud Gateway<br/>posselect.com Shared Entrypoint — See 'Common Infra' tab]\n\n            GW --> WP[WordPress<br/>leedohyun.com / blog]\n            GW --> MO[MinIO<br/>minio / static]\n            GW --> TL[Tool]\n            GW --> AW[Architecture Web<br/>This page you are viewing]\n\n            WP --> MySQL1[MySQL]\n            WP --> Redis1[Redis]\n        ",
+    "leedohyun": "\n            Internet[Internet] --> DNS1[Route 53<br/>leedohyun.com]\n            DNS1 --> Router[Home Router<br/>Port Forwarding 80/443/25]\n            Router --> Traefik[Traefik Ingress<br/>kube-system, MetalLB IP Sharing]\n            Traefik --> GW[Spring Cloud Gateway<br/>posselect.com Shared Entrypoint — See 'Common Infra' tab]\n\n            GW --> WP[WordPress<br/>leedohyun.com / blog]\n            GW --> MO[MinIO<br/>minio / static]\n            GW --> TL[Tool]\n            GW --> AW[Architecture Web<br/>This page you are viewing]\n            GW --> BR[bulk-review<br/>bulk-review.posselect.com]\n\n            WP --> MySQL1[MySQL]\n            WP --> Redis1[Redis]\n        ",
     "infra": "\n            GW[Spring Cloud Gateway<br/>Two domains Shared Entrypoint] -.->|Send mail| MAIL[Self-hosted Mail<br/>leedohyun.com + posselect.com]\n\n            PROM[Prometheus] --> GF2[Grafana]\n            GF2 --> AM[Alertmanager<br/>Email Alert]\n            LOKI[Loki / Promtail<br/>Log Collection]\n            JG[Jaeger v2<br/>Distributed Tracing]\n            VL[Velero<br/>PVC Backup]\n            PITR[PostgreSQL PITR<br/>WAL archiving + base backup]\n\n            PROM -.->|Metric Scraping| GW\n            LOKI -.->|All Namespaces| GW\n            JG -.->|OTel javaagent| GW\n            VL -.->|node-agent, MinIO saved to| MO[MinIO]\n            PITR -.->|stored in MinIO| MO\n        ",
     "domainsplit": "\n            subgraph before[Before: leedohyun.com Single Domain]\n                B1[leedohyun.com] --> B2[home / customer / product / admin]\n                B1 --> B3[blog / redmine / minio / tool / ...]\n                B2 --> B4[Keycloak<br/>keycloak.leedohyun.com]\n            end\n\n            subgraph after[Current: Domain Split]\n                A1[leedohyun.com<br/>Personal Use] --> A2[blog / minio / tool / architecture / monitoring]\n                A3[posselect.com<br/>Shop Use] --> A4[home / customer / product / admin]\n                A3 --> A5[Keycloak<br/>keycloak.posselect.com]\n            end\n\n            before -.Transition.-> after\n        ",
     "improved": "\n            Internet[Internet] --> DNS[Route 53 DNS<br/>leedohyun.com + posselect.com]\n            DNS --> Router[Personal Router]\n            Router --> Traefik[Traefik Ingress]\n            Traefik --> GW[Spring Cloud Gateway<br/>Single Entrypoint - Completed]\n            Traefik --> Istio[Istio Service Mesh<br/>mTLS]\n\n            GW --> WP[WordPress]\n            GW --> KC[Keycloak]\n            GW --> Shop[Shop - posselect.com]\n\n            GW --> Monitor[Monitor/Log Stack<br/>Prometheus/Grafana/Loki - Completed]\n            Monitor --> AlertManager[Alertmanager<br/>Email Completed, Slack planned]\n\n            GW --> Observability[Observability Stack]\n            Observability --> Kiali[Kiali]\n            Observability --> Jaeger[Jaeger<br/>Java Backend 4 Completed]\n\n            GW --> Storage[Storage]\n            Storage --> MinIO[MinIO]\n            Storage --> Velero[Velero<br/>PVC Auto Backup Completed]\n        ",
