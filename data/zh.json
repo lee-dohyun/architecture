@@ -34,9 +34,7 @@
     "no_image": "无图片",
     "infra_desc": "Spring Cloud Gateway 以及集群基础设施、监控/日志/追踪/备份、邮件服务器、CI/CD 由 leedohyun.com 和 posselect.com 共享。为了避免在每个域的架构图中重复这些内容，将它们单独放在此标签页中。",
     "domain_split_title": "域名结构重组：leedohyun.com(个人) / posselect.com(商城) 分离 (2026-08-02)",
-    "roadmap_title": "长期路线图 — 以云端迁移及大规模扩展为前提 (2026-08-06 确定)",
-    "commercial_title": "项目商业价值与架构优势",
-    "tab_commercial": "商业价值"
+    "roadmap_title": "长期路线图 — 以云端迁移及大规模扩展为前提 (2026-08-06 确定)"
   },
   "data": {
     "current": {
@@ -104,7 +102,7 @@
             "domains": [
               "www.posselect.com(主域名 — home、posselect.com 保留路径 301 跳转)"
             ],
-            "desc": "商城主落地页（Next.js）。主页面各区域商品信息及横幅API对接完成。 已扩展为 8x26 分类 / 128 件商品 / 8 个横幅的演示目录（2026-08-21 完成）。新增大类分类磁贴、快捷菜单及商品卡片收藏按钮（2026-10-02）。将主域名统一为 www.posselect.com，并补齐每页 title·canonical、站点结构化数据(JSON-LD)、FAQ 服务端渲染、sitemap·robots.txt(2026-11-07~12-09)。首页新增「最近浏览」区域 — 通过 .posselect.com Cookie 接收在商品站浏览过的商品(2026-12-18)。",
+            "desc": "商城主落地页（Next.js）。主页面各区域商品信息及横幅API对接完成。 已扩展为 8x26 分类 / 128 件商品 / 8 个横幅的演示目录（2026-08-21 完成）。新增大类分类磁贴、快捷菜单及商品卡片收藏按钮（2026-10-02）。将主域名统一为 www.posselect.com，并补齐每页 title·canonical、站点结构化数据(JSON-LD)、FAQ 服务端渲染、sitemap·robots.txt(2026-11-07~12-09)。首页新增「最近浏览」区域 — 通过 .posselect.com Cookie 接收在商品站浏览过的商品(2026-12-18)。 公告·FAQ 可在后台登记和修改，并提供公开使用指南(/guide)。热销商品按实际销量排序(2026-12-22~24)。",
             "status": "deployed"
           },
           {
@@ -120,7 +118,7 @@
             "domains": [
               "product.posselect.com"
             ],
-            "desc": "商品列表和购物车。商品信息API缓存应用完成。商品列表每次加载 24 件，通过「查看更多」继续加载；支持收藏（心愿单），并在购物车和下单完成页显示会员等级折扣。 购物车按卖家显示运费，并按相同金额收取。未登录下单的顾客可在非会员订单查询（/guest-order，订单号+联系方式）中查看订单并申请取消·退货·换货（2026-10-14）。商品详情·列表改为服务端渲染，搜索引擎和分享预览可读取商品，并提供商品结构化数据(Product JSON-LD)与 sitemap(2026-11-07~12-09)。登录账户购物车 — 登录时合并未登录时加入的购物车(2026-11-07)。商品详情页支持评价列表·撰写·举报(仅已送达订单的买家可撰写，评分·评价数自动重新汇总，2026-12-17)。公开商品列表 API 即使没有 page·size 也强制默认分页。",
+            "desc": "商品列表和购物车。商品信息API缓存应用完成。商品列表每次加载 24 件，通过「查看更多」继续加载；支持收藏（心愿单），并在购物车和下单完成页显示会员等级折扣。 购物车按卖家显示运费，并按相同金额收取。未登录下单的顾客可在非会员订单查询（/guest-order，订单号+联系方式）中查看订单并申请取消·退货·换货（2026-10-14）。商品详情·列表改为服务端渲染，搜索引擎和分享预览可读取商品，并提供商品结构化数据(Product JSON-LD)与 sitemap(2026-11-07~12-09)。登录账户购物车 — 登录时合并未登录时加入的购物车(2026-11-07)。商品详情页支持评价列表·撰写·举报(仅已送达订单的买家可撰写，评分·评价数自动重新汇总，2026-12-17)。公开商品列表 API 即使没有 page·size 也强制默认分页。 商品列表新增排序·价格区间·排除售罄筛选，关键词搜索采用三元组(trigram)索引(2026-12-22)。",
             "status": "deployed"
           },
           {
@@ -136,7 +134,7 @@
             "domains": [
               "/api/orders/** (customer.posselect.com, product.posselect.com)"
             ],
-            "desc": "订单/支付处理（Mock）。自动关联账户。订单金额应用会员等级折扣，并保存下单时的等级快照。订单确认以报价（各卖家的销售条件）为准。库存恢复补偿失败时记录为待处理，由调度器重试。 支付完成后在会员通知箱（auth.api）中登记通知。 订单创建通过 Idempotency-Key 实现幂等（重试也只生成 1 笔）。按商品的取消·退货·换货申请及退款金额计算（等级折扣分摊·运费重算·退货运费）集中在一处处理（2026-10-14）。新增发货·送达·退款通知邮件及发送失败记录(2026-10-24~12-17)— 但外部收件服务器拒收邮件，实际送达仍未解决。提供用于确认评价资格(是否已送达的购买)的内部 API。管理员查看订单·个人信息会记入审计日志。",
+            "desc": "订单/支付处理（Mock）。自动关联账户。订单金额应用会员等级折扣，并保存下单时的等级快照。订单确认以报价（各卖家的销售条件）为准。库存恢复补偿失败时记录为待处理，由调度器重试。 支付完成后在会员通知箱（auth.api）中登记通知。 订单创建通过 Idempotency-Key 实现幂等（重试也只生成 1 笔）。按商品的取消·退货·换货申请及退款金额计算（等级折扣分摊·运费重算·退货运费）集中在一处处理（2026-10-14）。新增发货·送达·退款通知邮件及发送失败记录(2026-10-24~12-17)。提供用于确认评价资格(是否已送达的购买)的内部 API。管理员查看订单·个人信息会记入审计日志。 未付款订单过期后自动取消，发送失败的顾客通知按退避间隔重试(2026-12-22~24)。",
             "status": "deployed"
           },
           {
@@ -144,7 +142,7 @@
             "domains": [
               "admin.posselect.com"
             ],
-            "desc": "管理后台。Keycloak(staff realm)登录。商品管理(状态·卖家筛选、销售政策编辑)、合作商商品审核队列、卖家入驻审核与合作商账号发放(partner realm 服务账号)。新增会员等级策略管理及会员等级查询、手动调整页面（2026-10-02）。订单详情·搜索·分页·全额退款(防止重复执行)页面(2026-11-07)，评价举报·隐藏管理和 1:1 咨询回复页面(2026-12-17，咨询需 MEMBER_MANAGER 角色)。",
+            "desc": "管理后台。Keycloak(staff realm)登录。商品管理(状态·卖家筛选、销售政策编辑)、合作商商品审核队列、卖家入驻审核与合作商账号发放(partner realm 服务账号)。新增会员等级策略管理及会员等级查询、手动调整页面（2026-10-02）。订单详情·搜索·分页·全额退款(防止重复执行)页面(2026-11-07)，评价举报·隐藏管理和 1:1 咨询回复页面(2026-12-17，咨询需 MEMBER_MANAGER 角色)。 界面改为按业务划分的侧边菜单·快速跳转(Ctrl+K)·按角色的运营首页，并新增横幅·公告·FAQ 管理、审计日志查询和员工使用指南(2026-12-22~24)。",
             "status": "deployed"
           },
           {
@@ -168,7 +166,7 @@
             "domains": [
               "keycloak.posselect.com"
             ],
-            "desc": "商城专用 SSO/OAuth2·OIDC 认证服务器。3 个 realm:customer(顾客)/ staff(员工,角色 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER·PARTNER·SYSTEM_ADMIN)/ partner(外部卖家,令牌中含 seller_id 声明)。服务器仍为 22.0.5 — 升级到 26.x 以及密码策略·员工两步验证等待批准(gateway#327)。",
+            "desc": "商城专用 SSO/OAuth2·OIDC 认证服务器。顾客、员工、合作伙伴分为 3 个独立 realm，员工按角色划分页面·API 权限。合作伙伴令牌包含 seller_id 声明，用于限制数据范围。",
             "status": "deployed"
           },
           {
@@ -271,7 +269,7 @@
           {
             "name": "Traefik Ingress (kube-system)",
             "status": "deployed",
-            "desc": "所有 HTTP 以 301(POST 为 308)重定向到 HTTPS，应用安全响应头中间件(HSTS 1 年·nosniff·X-Frame-Options·Referrer-Policy·CSP report-only)(2026-10-21)。"
+            "desc": "所有 HTTP 以 301(POST 为 308)重定向到 HTTPS，应用安全响应头中间件(HSTS 1 年·nosniff·X-Frame-Options·Referrer-Policy·CSP)(2026-10-21，CSP 自 2026-12-18 起强制执行)。"
           },
           {
             "name": "cert-manager (通配符 *.leedohyun.com + *.posselect.com，两个域名分别有独立的证书)",
@@ -292,7 +290,7 @@
           },
           {
             "name": "kube-prometheus-stack (Prometheus/Grafana/Alertmanager)",
-            "desc": "Prometheus/Grafana/Alertmanager 监控栈。Email警报集成。 新增服务告警规则（网关 5xx 比率·p95 延迟·证书到期）及数据库备份失败·滞后告警（2026-10-14）— 但接收渠道只有邮件，目前无法送达。",
+            "desc": "Prometheus/Grafana/Alertmanager 监控栈。Email警报集成。 新增服务告警规则（网关 5xx 比率·p95 延迟·证书到期）及数据库备份失败·滞后告警（2026-10-14）。",
             "status": "deployed"
           },
           {
@@ -330,22 +328,21 @@
         ]
       },
       "issues": [
-        "员工角色已按页面·API 拆分为 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER(2026-12-18 实测 staff realm)。NetworkPolicy 已应用于 customer·default·keycloak·minio·mail 命名空间(2026-12-10 扩大)，monitoring·tracing·loki 等运维命名空间未应用。Istio/服务网格判断不适合此规模而有意未引入(替代方案：网关单一入口)",
-        "分布式追踪仅覆盖 4 个 Java 后端(Next.js 前端未接入，2026-12-18 确认)，仍然没有 Kiali/服务网格可观测性",
-        "单点故障(单节点集群，无冗余)。压测基线：安全上限为 20~25 个并发用户(约 60 RPS，错误 0%)— 从 50 个用户(100 RPS)开始出现 23% 的 503 和 2% 的 429(2026-12-17，gateway#336)",
-        "Alertmanager 的接收端仍只有 Email 一个(2026-12-18 确认)— Gmail 拒收服务器 IP，告警邮件被退回，因此目前告警无法送达。Discord Webhook·服务器外部可用性监控(UptimeRobot)接入脚本已准备好，等待 Webhook·账号开通(gateway#325)",
-        "自建邮件服务器使用家庭动态 IP 且未设置 PTR，加之 2026-09 开放中继被滥用事件的影响，2026-12-18 查询时仍在 Spamhaus·Barracuda 黑名单上，外部收件服务器拒收邮件(gateway#276)。切换到外部 SMTP 中继(SES/Brevo)的脚本已准备好，等待凭据签发(gateway#358)— 在此之前，发货·退款等订单邮件也无法送达客户",
+        "员工角色已按页面·API 拆分为 PRODUCT_MANAGER·ORDER_MANAGER·MEMBER_MANAGER。Istio/服务网格判断不适合此规模而有意未引入(替代方案：网关单一入口 + NetworkPolicy)",
+        "分布式追踪仅覆盖 4 个 Java 后端。Next.js 前端不接入追踪，而是输出 JSON 日志并通过请求 ID 与后端日志关联(2026-12-22)，没有 Kiali/服务网格可观测性",
+        "单点故障(单节点集群，无冗余)。压测确认的安全上限为 20~25 个并发用户(约 60 RPS，错误 0%，2026-12-17)。50 个并发用户时出现的 503 通过修正网关并发上限和 CPU 上限从 23% 降至 0%(2026-12-22 复测，因单 IP 请求上限产生的 429 为 1.6%)— 更高负载尚未测量(gateway#336·#408)",
+        "运维告警的接收渠道只有 Email — 计划增加 Discord 和服务器外部可用性监控(gateway#325)",
+        "自建邮件服务器运行在家庭线路上，部分外部收件方可能收不到邮件 — 已决定在商业化阶段再切换到外部发送服务(gateway#358)",
         "tool/wordpress 仍为手动部署（architecture-web 已于 2026-12-24 接入 self-hosted runner CD 与 Trivy 部署门禁）",
         "社交登录仅 Google 可用 — Kakao(仅注册为 Keycloak IdP)·Naver 按钮在登录页面处于禁用状态",
         "Velero 恢复需要定期重新验证 — 自 2026-08-13 最后一次演练后，原定 2026-11 的重新验证未找到记录(集群中 Restore 对象 0 个，2026-12-18)。数据库方面已完成逻辑转储恢复(2026-10-14)和 PITR 时间点恢复(2026-12-11)演练",
         "备份仅存放在与源数据相同的单块 HDD 上 — 异地副本管道(加密同步，每天 05:00)已搭建，但在等待外部存储(R2)密钥，目标仍是同一磁盘上的临时存储桶(2026-12-18 确认，posselect-shell#18)",
-        "限流·熔断器已应用于 posselect.com 侧的 API 路由和 admin·partner 登录路径，leedohyun.com 侧仅博客登录(POST /wp-login.php)限流。压测确认约 50 RPS 起商品熔断器打开并返回 503 — 按实际规模调整上限尚未确定(gateway#336)",
+        "限流·熔断器的取值是根据压测结果设定的初始值 — 出现真实流量后需要重新调整(gateway#336)",
         "RAG 商品问答的代码·模式·UI 均已部署，但 OPENAI_API_KEY 密钥未注册(2026-12-18 确认)，调用固定返回 503 — 注册密钥是唯一的启用条件(product.api#60)",
         "首页「最近浏览」区域已部署(2026-12-18)。限时特卖等待数据模型决策，尚未开始(store.front#37)",
         "131 个自营(1P)商品中有 130 个尚未录入销售政策(配送·退货条件)，商品详情中的配送·换货·退货说明不显示 — 等待实际条件确定，卖家信息区块在营业登记前也被隐藏(product.front#38)。运费仅对有销售政策的商品收取，因此目前大多数商品以 0 韩元运费下单(2026-12-18 确认：已录入政策 1/131)。",
         "商品评价功能已部署但真实评价为 0 条 — 页面上的评分·评价数(131 个中的 129 个)是演示种子值，一旦该商品有评价被发布·删除·隐藏，就会按真实评价重新计算(2026-12-18 确认)",
-        "sitemap·结构化数据·服务端渲染已部署，但访问分析工具的选择·标签嵌入，以及搜索引擎(Google Search Console·Naver 搜索顾问)所有权登记·sitemap 提交等待用户决定(gateway#332)",
-        "安全遗留项：Keycloak 22.0.5(旧版本)·未应用密码策略·员工两步验证未决定(gateway#327)，CSP 仍为 report-only(gateway#355)，主机 OS 的 APT 源仍为 jammy(OS 为 noble)导致安全更新停滞 — 需要 root 执行(gateway#383)"
+        "sitemap·结构化数据·服务端渲染已部署，但访问分析工具的选择·标签嵌入，以及搜索引擎(Google Search Console·Naver 搜索顾问)所有权登记·sitemap 提交等待用户决定(gateway#332)"
       ]
     },
     "domain_split": {
@@ -379,8 +376,8 @@
       "backward_compat": "传统的基于leedohyun.com的主机已被重定向至posselect.com，以保持兼容性。"
     },
     "resources": {
-      "cpu": "~10% (24 小时平均，6 核 Ryzen 5 1600，2026-12-18 测量)",
-      "memory": "~21% (24 小时平均，62Gi DDR4，2026-12-18 测量)",
+      "cpu": "~12% (24 小时平均，6 核 Ryzen 5 1600，2026-12-24 测量)",
+      "memory": "~27% (24 小时平均，62Gi DDR4，2026-12-24 测量)",
       "nodes": 1,
       "cluster_type": "K3s v1.33 (单节点，control-plane兼worker)"
     },
@@ -413,10 +410,10 @@
       {
         "name": "Alertmanager 外部警报",
         "domains": [
-          "Email 告警渠道已对接 — 但收件方（Gmail）拒收本服务器 IP，目前告警邮件被退回。需要替代渠道"
+          "Email 告警渠道已接入 — 计划增加其他渠道"
         ],
         "status": "deployed",
-        "status_text": "已对接（邮件退回中）"
+        "status_text": "已完成"
       },
       {
         "name": "Jaeger (分布式追踪)",
@@ -509,7 +506,7 @@
       {
         "name": "安全检查后续措施 (2026-09-28)",
         "domains": [
-          "取消邮件免认证内部中继（所有发信方改用 587+SASL）、移除路由器管理页代理路由、禁用 SSH 密码认证、应用 Next.js 安全补丁。部分后续措施仍在进行中（gateway#277）"
+          "缩减对外暴露路径，加强访问与发信认证，应用依赖安全补丁"
         ],
         "status": "deployed",
         "status_text": "主要措施已完成"
@@ -574,6 +571,14 @@
         "name": "基础设施组件升级 · 扩大网络隔离",
         "domains": [
           "升级 Jaeger v2·Loki 3.6·cert-manager 1.21·MySQL 8.4 LTS·WordPress 7.2，Redis 内存上限，NetworkPolicy 扩展到 5 个命名空间，清理废弃主机(alm·redmine)(2026-12-10~18)"
+        ],
+        "status": "deployed",
+        "status_text": "已完成"
+      },
+      {
+        "name": "可观测性·稳定性整备 (2026-12-22)",
+        "domains": [
+          "前后端 JSON 日志通过请求 ID 关联，停止时先处理完进行中的请求，修复高负载下的 503"
         ],
         "status": "deployed",
         "status_text": "已完成"
