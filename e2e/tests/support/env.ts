@@ -7,3 +7,9 @@ export const URLS = {
 };
 
 export const ALLOW_WRITES = process.env.E2E_ALLOW_WRITES === '1';
+
+/** 마이페이지 검사용 고객 테스트 계정. 둘 다 없으면 그 검사만 건너뛴다. */
+export const CUSTOMER_ACCOUNT =
+  process.env.E2E_CUSTOMER_EMAIL && process.env.E2E_CUSTOMER_PASSWORD
+    ? { email: process.env.E2E_CUSTOMER_EMAIL, password: process.env.E2E_CUSTOMER_PASSWORD }
+    : null;

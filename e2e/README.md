@@ -22,7 +22,7 @@ npm run report                      # HTML 리포트
 
 | 프로젝트 | 파일 | 쓰기 | 내용 |
 |---|---|---|---|
-| `smoke` | `*.smoke.spec.ts` | 없음 | 메인 렌더, 목록·더보기·검색, 상세(API 와 화면 일치), 비로그인 접근 제어 |
+| `smoke` | `*.smoke.spec.ts` | 없음 | 메인 렌더, 목록·더보기·검색, 상세(API 와 화면 일치), 비로그인 접근 제어, 고객 핵심 화면 6곳의 접근성(axe critical/serious 0건)·가로 넘침을 390px·1280px 에서 검사 |
 | `flow`  | `*.flow.spec.ts`  | 있음(`E2E_ALLOW_WRITES=1`) | 비로그인 장바구니 담기→표시→삭제, 재고 불변 |
 
 CI(`.github/workflows/e2e.yml`)는 PR(e2e 변경 시)·매일 05:00 KST·수동으로 `smoke` 를 돌리고 리포트를 아티팩트로 남긴다.
@@ -39,4 +39,6 @@ CI(`.github/workflows/e2e.yml`)는 PR(e2e 변경 시)·매일 05:00 KST·수동�
 - **예기치 않은 4xx/5xx 는 실패다.** 비로그인에서 정상적으로 4xx 를 내는 호출만 `tests/support/fixtures.ts` 의 허용 목록에 근거와 함께 적는다. 목록에 새 줄을 추가하려면 "왜 정상인가"를 주석으로 남길 것.
 - **쓰기 테스트는 자기가 만든 것을 되돌린다**(`finally`). 장바구니는 빈 `cart:<CART_ID>` Redis 키(`{}`, TTL 30일)가 남는다 — 앱 API 로는 지울 수 없는 잔여물이다.
 - 새 테스트가 통과하는 것만 보고 믿지 말 것. 대상 URL 을 일부러 어긋나게 해서(예: `E2E_PRODUCT_URL=https://customer.posselect.com`) **실패하는지** 확인한다.
+- **접근성 검사는 규칙을 끄거나 요소를 빼서 통과시키지 않는다**(gateway#421). 위반이 나오면 화면을 고친다.
+- **마이페이지 검사만 로그인한다**(`mypage-a11y.smoke.spec.ts`). `E2E_CUSTOMER_EMAIL`·`E2E_CUSTOMER_PASSWORD` 가 없으면 건너뛴다 — CI 는 같은 이름의 저장소 Secret 이 있어야 돈다. 리포트가 공개되므로 이 파일은 trace·스크린샷을 끄고 개인정보 응답을 가짜로 바꾼다. 로그인하는 검사를 늘리면 같은 방식을 지킨다.
 - 로그인·주문 플로우는 아직 없다: 운영 자격증명을 CI 에 두는 방식(테스트 계정 Secret, SMS OTP 우회 여부)이 정해지지 않았다. 후속 이슈로 분리.
