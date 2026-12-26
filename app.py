@@ -49,4 +49,6 @@ def api_status():
     })
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # 로컬 확인용. 운영은 Dockerfile 의 gunicorn 이 app:app 을 직접 띄운다.
+    # debug=True 를 다시 넣지 말 것 — 디버거가 켜진 채 공개될 수 있다(#58).
+    app.run(host='127.0.0.1', port=5000)
